@@ -2,10 +2,13 @@ import { describe, expect, it } from 'vitest'
 import Home from '../pages/Home'
 import { renderWithProviders, screen } from './test-utils'
 
-describe('smoke test', () => {
-  it('renderiza la página Home', () => {
+describe('Home (smoke)', () => {
+  it('renderiza la portada con el producto destacado', async () => {
     renderWithProviders(<Home />)
 
-    expect(screen.getByRole('heading', { name: 'Home' })).toBeInTheDocument()
+    expect(
+      await screen.findByRole('heading', { name: 'Perla de Leyendas', level: 1 }),
+    ).toBeInTheDocument()
+    expect(screen.getByText('Temporada Leyendas')).toBeInTheDocument()
   })
 })

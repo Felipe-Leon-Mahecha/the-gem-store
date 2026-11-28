@@ -1,5 +1,5 @@
 // Tipos de dominio de The Gem Store.
-// Fuente única de verdad para producto, carrito, órdenes y usuarios.
+// Fuente única de verdad para producto, carrito, órdenes, usuarios y portada.
 
 export type Rarity =
   | 'BASICO'
@@ -10,7 +10,7 @@ export type Rarity =
   | 'LEGENDARIO'
   | 'EXCLUSIVO'
 
-export type ProductCategory = 'trail' | 'banner' | 'pass' | 'chest' | 'gems'
+export type ProductCategory = 'trail' | 'banner' | 'pass' | 'chest'
 
 export type OrderStatus = 'pending' | 'processing' | 'completed' | 'cancelled'
 
@@ -21,7 +21,7 @@ export interface Product {
   name: string
   description: string
   price: number
-  priceGems?: number
+  discountPercent?: number
   category: ProductCategory
   rarity: Rarity
   imageUrl: string
@@ -29,6 +29,7 @@ export interface Product {
   exclusive: boolean
   startsAt?: string
   expiresAt?: string
+  visible: boolean
 }
 
 export interface CartItem extends Product {
@@ -49,6 +50,7 @@ export interface Order {
   total: number
   status: OrderStatus
   createdAt: Date
+  crystalsEarned: number
 }
 
 export interface UserProfile {
@@ -56,6 +58,21 @@ export interface UserProfile {
   email: string
   displayName: string
   role: UserRole
+  crystals: number
+}
+
+export interface StorefrontSection {
+  id: string
+  title: string
+  productIds: string[]
+  visibleCount: number
+}
+
+export interface StorefrontConfig {
+  seasonTitle: string
+  showPromos: boolean
+  featuredProductId: string
+  sections: StorefrontSection[]
 }
 
 export type CartAction =
