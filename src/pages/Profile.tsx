@@ -62,9 +62,12 @@ export default function Profile() {
         </dl>
       </div>
 
-      <div className="flex flex-col gap-2 sm:flex-row">
+      <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
         <Button variant="secondary" fullWidth onClick={() => navigate('/orders')}>
           Mis órdenes
+        </Button>
+        <Button variant="secondary" fullWidth onClick={() => navigate('/elite')}>
+          Mi nivel Elite
         </Button>
         {role === 'admin' ? (
           <Button variant="gold" fullWidth onClick={() => navigate('/admin')}>

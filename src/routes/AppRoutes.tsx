@@ -8,6 +8,7 @@ import AdminProducts from '../pages/AdminProducts'
 import AdminStorefront from '../pages/AdminStorefront'
 import Cart from '../pages/Cart'
 import Checkout from '../pages/Checkout'
+import Elite from '../pages/Elite'
 import Home from '../pages/Home'
 import Login from '../pages/Login'
 import NotFound from '../pages/NotFound'
@@ -26,6 +27,7 @@ export function AppRoutes() {
         <Route index element={<Home />} />
         <Route path="product/:id" element={<ProductDetail />} />
         <Route path="cart" element={<Cart />} />
+        <Route path="elite" element={<Elite />} />
 
         {/* Rutas que exigen sesión */}
         <Route element={<ProtectedRoute />}>
