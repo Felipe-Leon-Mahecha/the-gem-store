@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import type { Order } from '../types/domain'
 import { useAuth } from '../features/auth/hooks/useAuth'
 import { useOrders } from '../features/orders/hooks/useOrders'
-import { Button } from '../shared/components/Button'
+import { LinkButton } from '../shared/components/LinkButton'
 import { EmptyState } from '../shared/components/EmptyState'
 import { ErrorMessage } from '../shared/components/ErrorMessage'
 import { Skeleton } from '../shared/components/Skeleton'
@@ -75,9 +75,9 @@ export default function Orders() {
           title="Todavía no tienes órdenes"
           description="Cuando compres algo, aparecerá aquí con su estado y cristales."
           action={
-            <Link to="/">
-              <Button variant="primary">Explorar la tienda</Button>
-            </Link>
+            <LinkButton to="/" variant="primary">
+              Explorar la tienda
+            </LinkButton>
           }
         />
       ) : (

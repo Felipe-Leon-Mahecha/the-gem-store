@@ -19,9 +19,32 @@ const VARIANTS: Record<ButtonVariant, string> = {
 }
 
 const SIZES: Record<ButtonSize, string> = {
-  sm: 'min-h-9 gap-1.5 px-3 text-sm',
+  sm: 'min-h-11 gap-1.5 px-3 text-sm',
   md: 'min-h-11 gap-2 px-4 text-base',
   lg: 'min-h-12 gap-2 px-6 text-lg',
+}
+
+export interface ButtonClassOptions {
+  variant?: ButtonVariant
+  size?: ButtonSize
+  fullWidth?: boolean
+  className?: string
+}
+
+/** Clases compartidas por Button y LinkButton. */
+export function buttonClasses({
+  variant = 'secondary',
+  size = 'md',
+  fullWidth = false,
+  className,
+}: ButtonClassOptions = {}): string {
+  return cn(
+    'focus-ring inline-flex items-center justify-center rounded-xl border font-bold transition disabled:cursor-not-allowed disabled:opacity-45',
+    VARIANTS[variant],
+    SIZES[size],
+    fullWidth && 'w-full',
+    className,
+  )
 }
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -53,13 +76,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       type={type}
       disabled={disabled || loading}
       aria-busy={loading || undefined}
-      className={cn(
-        'focus-ring inline-flex items-center justify-center rounded-xl border font-bold transition disabled:cursor-not-allowed disabled:opacity-45',
-        VARIANTS[variant],
-        SIZES[size],
-        fullWidth && 'w-full',
-        className,
-      )}
+      className={buttonClasses({ variant, size, fullWidth, className })}
       {...rest}
     >
       {loading ? <Spinner size="sm" label="Procesando" /> : leftIcon}

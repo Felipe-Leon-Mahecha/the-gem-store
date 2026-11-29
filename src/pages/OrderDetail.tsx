@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router-dom'
 import { useAuth } from '../features/auth/hooks/useAuth'
 import { useOrder } from '../features/orders/hooks/useOrder'
-import { Button } from '../shared/components/Button'
+import { LinkButton } from '../shared/components/LinkButton'
 import { EmptyState } from '../shared/components/EmptyState'
 import { ErrorMessage } from '../shared/components/ErrorMessage'
 import { Skeleton } from '../shared/components/Skeleton'
@@ -44,9 +44,9 @@ export default function OrderDetail() {
         title="Orden no encontrada"
         description="No existe o no tienes permiso para verla."
         action={
-          <Link to="/orders">
-            <Button variant="primary">Volver a mis órdenes</Button>
-          </Link>
+          <LinkButton to="/orders" variant="primary">
+            Volver a mis órdenes
+          </LinkButton>
         }
       />
     )

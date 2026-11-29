@@ -1,5 +1,4 @@
-import { Link } from 'react-router-dom'
-import { Button } from '../shared/components/Button'
+import { LinkButton } from '../shared/components/LinkButton'
 
 export default function NotFound() {
   return (
@@ -9,11 +8,9 @@ export default function NotFound() {
       <p className="max-w-md text-content-muted">
         El enlace puede estar roto o el producto ya no está disponible.
       </p>
-      <Link to="/" className="mt-2">
-        <Button variant="primary" size="lg">
-          Volver a la tienda
-        </Button>
-      </Link>
+      <LinkButton to="/" variant="primary" size="lg" className="mt-2">
+        Volver a la tienda
+      </LinkButton>
     </div>
   )
 }

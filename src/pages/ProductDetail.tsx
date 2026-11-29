@@ -7,6 +7,7 @@ import { ProductRail } from '../features/products/components/ProductRail'
 import { useToast } from '../shared/hooks/useToast'
 import { useIsDesktop } from '../shared/hooks/useMediaQuery'
 import { Button } from '../shared/components/Button'
+import { LinkButton } from '../shared/components/LinkButton'
 import { EmptyState } from '../shared/components/EmptyState'
 import { ErrorMessage } from '../shared/components/ErrorMessage'
 import { PriceTag } from '../shared/components/PriceTag'
@@ -60,9 +61,9 @@ export default function ProductDetail() {
         title="Producto no encontrado"
         description="Puede que ya no esté disponible en la tienda."
         action={
-          <Link to="/">
-            <Button variant="primary">Volver a la tienda</Button>
-          </Link>
+          <LinkButton to="/" variant="primary">
+            Volver a la tienda
+          </LinkButton>
         }
       />
     )

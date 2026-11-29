@@ -1,5 +1,4 @@
 import { useState, type FormEvent } from 'react'
-import { Link } from 'react-router-dom'
 import type { Order } from '../types/domain'
 import { useAuth } from '../features/auth/hooks/useAuth'
 import { useCart } from '../features/cart/hooks/useCart'
@@ -10,6 +9,7 @@ import { useIsDesktop } from '../shared/hooks/useMediaQuery'
 import { Button } from '../shared/components/Button'
 import { EmptyState } from '../shared/components/EmptyState'
 import { Input } from '../shared/components/Input'
+import { LinkButton } from '../shared/components/LinkButton'
 import { PriceTag } from '../shared/components/PriceTag'
 import { ProductImage } from '../shared/components/ProductImage'
 import { Spinner } from '../shared/components/Spinner'
@@ -129,16 +129,12 @@ export default function Checkout() {
           </div>
 
           <div className="mt-6 flex flex-col justify-center gap-2 sm:flex-row">
-            <Link to={`/orders/${encodeURIComponent(confirmation.id)}`}>
-              <Button variant="primary" fullWidth>
-                Ver mi orden
-              </Button>
-            </Link>
-            <Link to="/">
-              <Button variant="secondary" fullWidth>
-                Seguir comprando
-              </Button>
-            </Link>
+            <LinkButton to={`/orders/${encodeURIComponent(confirmation.id)}`} variant="primary" fullWidth>
+              Ver mi orden
+            </LinkButton>
+            <LinkButton to="/" variant="secondary" fullWidth>
+              Seguir comprando
+            </LinkButton>
           </div>
         </div>
       </div>
@@ -154,9 +150,9 @@ export default function Checkout() {
           title="No hay nada que pagar"
           description="Agrega productos al carrito antes de continuar con el checkout."
           action={
-            <Link to="/">
-              <Button variant="primary">Ir a la tienda</Button>
-            </Link>
+            <LinkButton to="/" variant="primary">
+              Ir a la tienda
+            </LinkButton>
           }
         />
       </div>
