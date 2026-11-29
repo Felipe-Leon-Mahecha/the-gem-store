@@ -21,6 +21,7 @@ const KEYS = {
   products: 'products',
   orders: 'orders',
   storefront: 'storefront',
+  dailyGifts: 'daily-gifts',
   session: 'session',
   seedVersion: 'seed-version',
 } as const
@@ -75,6 +76,7 @@ export function resetMockDb(): void {
   writeStore(KEYS.products, seedProducts)
   writeStore(KEYS.orders, seedOrders)
   writeStore(KEYS.storefront, seedStorefront)
+  writeStore(KEYS.dailyGifts, {})
   writeStore(KEYS.seedVersion, SEED_VERSION)
   removeItem(PREFIX + KEYS.session)
 }
@@ -119,6 +121,15 @@ export function readStorefront(): StorefrontConfig {
 
 export function saveStorefront(config: StorefrontConfig): void {
   writeStore(KEYS.storefront, config)
+}
+
+export function readDailyGifts(): Record<string, string> {
+  ensureSeeded()
+  return readStore<Record<string, string>>(KEYS.dailyGifts, {})
+}
+
+export function saveDailyGifts(gifts: Record<string, string>): void {
+  writeStore(KEYS.dailyGifts, gifts)
 }
 
 export function readSessionUserId(): string | null {

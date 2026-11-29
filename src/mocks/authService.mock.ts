@@ -13,7 +13,7 @@ import {
 } from './db'
 import type { StoredUser } from './seed'
 
-function toProfile(user: StoredUser): UserProfile {
+export function toProfile(user: StoredUser): UserProfile {
   return {
     uid: user.uid,
     email: user.email,

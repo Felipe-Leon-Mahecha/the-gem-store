@@ -1,6 +1,7 @@
 import { Navigate, useNavigate } from 'react-router-dom'
 import { useAuth } from '../features/auth/hooks/useAuth'
 import { CrystalsBalance } from '../features/auth/components/CrystalsBalance'
+import { DailyGiftCard } from '../features/rewards/components/DailyGiftCard'
 import { useToast } from '../shared/hooks/useToast'
 import { Button } from '../shared/components/Button'
 import { PageLoader } from '../shared/components/PageLoader'
@@ -48,6 +49,10 @@ export default function Profile() {
               Ganas 10 cristales por cada 1.00 gastado.
             </p>
           </div>
+        </div>
+
+        <div className="mt-3">
+          <DailyGiftCard />
         </div>
 
         <dl className="mt-4 grid grid-cols-2 gap-3 text-sm">

@@ -2,10 +2,12 @@ import type { AuthService } from '../features/auth/services/authService'
 import type { ProductService } from '../features/products/services/productService'
 import type { StorefrontService } from '../features/products/services/storefrontService'
 import type { OrderService } from '../features/orders/services/orderService'
+import type { RewardService } from '../features/rewards/services/rewardService'
 import {
   mockAuthService,
   mockOrderService,
   mockProductService,
+  mockRewardService,
   mockStorefrontService,
 } from '../mocks'
 
@@ -18,3 +20,4 @@ export const authService: AuthService = mockAuthService
 export const productService: ProductService = mockProductService
 export const storefrontService: StorefrontService = mockStorefrontService
 export const orderService: OrderService = mockOrderService
+export const rewardService: RewardService = mockRewardService
