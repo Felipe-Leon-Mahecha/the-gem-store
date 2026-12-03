@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>THE GEM Shop v3</title>
+<link rel="icon" href="icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090D18;--s1:#111827;--s2:#182338;--ln:#2C3B54;--tx:#E8EEF8;--mu:#93A1B8;--cy:#53E3ED;--li:#C6FB55;--go:#FFD166;--pu:#AE7BFF;--pk:#F45FA6;--rd:#FF6372;
+--basico:#9BA9BD;--especial:#36D9D0;--epica:#AD76FF;--demon:#FF6A4D;--vip:#FFD166;--legendario:#FFB62E;--exclusivo:#FB6EAE;
+--f:'Rajdhani',system-ui,sans-serif;--fh:'Orbitron',var(--f);--sp:12px;--r:16px}
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(circle at 80% -10%,#12303d,transparent 40%),var(--bg);color:var(--tx);font:600 16px/1.3 var(--f);max-width:480px;margin:0 auto;padding-bottom:96px;min-height:100vh}
+button,input,select{font:inherit;color:inherit}
+button{min-height:44px;border-radius:12px;border:1px solid var(--ln);background:var(--s2);padding:0 14px;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.pri{background:linear-gradient(135deg,var(--cy),var(--li));color:#06210f;border:0;font-weight:700}
+.dng{color:var(--rd)}
+input,select{width:100%;min-height:44px;background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:0 12px}
+label{display:block;font-size:13px;color:var(--mu);margin:10px 0 4px}
+.mu{color:var(--mu);font-size:13px}
+h1,h2,h3{font-family:var(--fh)}
+h2{font-size:14px;margin:20px 16px 10px}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;padding:10px 14px;background:linear-gradient(var(--bg) 70%,transparent)}
+.top img{width:34px;height:34px;border-radius:9px}
+.top b{font:800 14px var(--fh);flex:1}
+.ib{width:46px;padding:0;position:relative;font-size:18px}
+.ib i{position:absolute;top:-4px;right:-4px;background:var(--li);color:#000;font:700 12px var(--f);min-width:20px;height:20px;border-radius:99px;display:grid;place-items:center;font-style:normal}
+.sb{display:none;padding:0 14px 8px}.sb.on{display:block}
+.note{margin:0 14px 8px;font-size:12px;color:var(--go);background:#ffd16620;padding:6px 10px;border-radius:8px}
+.v{display:none}.v.on{display:block}
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp);padding:0 14px}
+.t{border-radius:var(--r);border:1px solid var(--ln);background:var(--s1);padding:14px;position:relative;overflow:hidden}
+.w{grid-column:1/-1}
+.elite{min-height:190px;background:linear-gradient(120deg,#0b0f1d 30%,transparent),var(--s2);border-color:var(--go);box-shadow:0 0 28px #ffd16630;display:flex;flex-direction:column;justify-content:flex-end}
+.elite img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75}
+.elite::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#090d18ee,transparent 70%)}
+.elite>*:not(img){position:relative;z-index:1}
+.elite h1{font-size:22px;color:var(--go)}
+.big{font:800 22px var(--fh);color:var(--li)}
+.cats{display:flex;justify-content:space-between;padding:0 14px}
+.cat{width:62px;display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;padding:0;font-size:13px}
+.cat span{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:var(--s2);border:2px solid var(--ln)}
+.cat[aria-pressed=true] span{border-color:var(--cy);box-shadow:0 0 14px #53e3ed55}
+.shelf{display:flex;gap:var(--sp);overflow-x:auto;scroll-snap-type:x mandatory;padding:0 14px 6px;scrollbar-width:none}
+.pc{flex:0 0 78%;scroll-snap-align:center;border-radius:var(--r);overflow:hidden;background:var(--s1);border:1px solid var(--ln);position:relative}
+.list .pc{flex:none;display:grid;grid-template-columns:104px 1fr;margin:0 14px 10px}
+.pc .im{aspect-ratio:16/10;background:linear-gradient(135deg,var(--s2),#0d1424);display:grid;place-items:center;font-size:40px;overflow:hidden}
+.list .pc .im{aspect-ratio:auto;height:100%;min-height:104px}
+.im img{width:100%;height:100%;object-fit:cover}
+.pc .in{padding:10px;display:flex;flex-direction:column;gap:2px}
+.rar{font:800 10px var(--fh);color:var(--c)}
+.old{text-decoration:line-through;color:var(--mu);font-size:13px;margin-left:6px}
+.off{position:absolute;top:8px;left:8px;background:var(--li);color:#000;font-weight:700;padding:0 8px;border-radius:99px;z-index:1}
+.pc .row2{display:flex;justify-content:space-between;align-items:center;margin-top:6px;gap:8px}
+.tab{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;display:flex;align-items:flex-end;justify-content:space-around;background:var(--s1);border-top:1px solid var(--ln);padding:6px 0 8px;z-index:30}
+.tab button{background:none;border:0;flex:1;display:flex;flex-direction:column;align-items:center;font-size:12px;color:var(--mu);min-height:50px;padding:0}
+.tab button[aria-current=page]{color:var(--cy)}
+.tab .mid{margin-top:-26px}
+.tab .mid span{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:26px;background:linear-gradient(135deg,var(--go),var(--pk));box-shadow:0 0 20px #ffd16666}
+.sheet{position:fixed;inset:0;background:#000a;z-index:50;display:none;align-items:flex-end}
+.sheet.on{display:flex}
+.sheet>div{width:100%;max-width:480px;margin:0 auto;background:var(--s1);border-radius:22px 22px 0 0;padding:16px;max-height:85vh;overflow:auto;border-top:1px solid var(--ln)}
+.ci{display:grid;grid-template-columns:48px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--ln)}
+.ci .im{width:48px;height:48px;border-radius:10px;font-size:22px;aspect-ratio:auto}
+.q{display:flex;align-items:center;gap:4px}.q button{width:44px;padding:0}
+.st{font:800 10px var(--fh);padding:4px 9px;border-radius:99px;color:#001}
+.pending{background:var(--go)}.processing{background:var(--cy)}.completed{background:var(--li)}.cancelled{background:var(--rd)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.path{padding:0 14px;display:grid;grid-template-columns:1fr 44px 1fr;gap:6px 8px;align-items:center}
+.path .n{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--ln);font:800 12px var(--fh);background:var(--s1)}
+.path .n.d{border-color:var(--li);color:var(--li)}
+.path .c{background:var(--s1);border:1px solid var(--ln);border-radius:10px;padding:8px;min-height:44px;font-size:13px}
+.path .c.e{border-color:var(--go);color:var(--go)}
+.adm{background:#140c1b;border-top:3px solid var(--pk);min-height:70vh}
+.adm .t{background:#1e1229;border-color:#4b2a5e;margin:0 14px 12px}
+.adm h2{color:var(--pk)}
+.pills{display:flex;gap:8px;overflow-x:auto;padding:4px 14px 10px;scrollbar-width:none}
+.pill{white-space:nowrap;border-radius:99px}.pill[aria-pressed=true]{background:var(--cy);color:#001;border-color:var(--cy)}
+.sk{height:14px;border-radius:6px;background:linear-gradient(90deg,var(--s2),#243553,var(--s2));background-size:200% 100%;animation:s 1.2s infinite}
+@keyframes s{to{background-position:-200% 0}}
+.sp{width:28px;height:28px;border:3px solid var(--ln);border-top-color:var(--cy);border-radius:50%;animation:r .8s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+.emp{text-align:center;color:var(--mu)}
+#toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:var(--li);color:#000;padding:10px 16px;border-radius:99px;z-index:60;display:none;font-weight:700}
+.bal{font:700 12px var(--f);background:var(--s2);border:1px solid var(--ln);border-radius:99px;padding:6px 10px;white-space:nowrap}
+.top b{font-size:12px;min-width:0}
+.meter{height:8px;border-radius:99px;background:#ffffff22;margin-top:8px;overflow:hidden}.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--go),var(--pk))}
+.pc{border-color:color-mix(in srgb,var(--c,#2C3B54) 55%,var(--ln))}
+.cats{position:sticky;top:56px;z-index:15;background:var(--bg);padding-top:8px;padding-bottom:8px}
+.im[data-a]{cursor:pointer}
+.dt .im{aspect-ratio:16/10;border-radius:14px;overflow:hidden;margin:10px 0;background:linear-gradient(135deg,var(--s2),#0d1424);display:grid;place-items:center;font-size:56px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<div class="top"><img src="icon.png" alt="" onerror="this.style.display='none'"><b>THE GEM Shop</b><span class="bal" id="bal"></span>
+<button class="ib" data-a="srch" aria-label="Buscar">🔍</button><button class="ib" data-a="cart" aria-label="Abrir carrito">🛒<i id="cn">0</i></button></div>
+<div class="sb" id="sb"><input id="q" type="search" placeholder="Buscar productos" aria-label="Buscar productos"></div>
+<p class="note">Prototipo visual · precios USD de prueba · no se cobra nada</p>
+<main><section class="v on" id="v-shop"></section><section class="v" id="v-pass"></section><section class="v" id="v-checkout"></section><section class="v" id="v-profile"></section><section class="v adm" id="v-admin"></section><section class="v" id="v-states"></section></main>
+<nav class="tab" aria-label="Principal"></nav>
+<div class="sheet" id="sh"><div id="shc" role="dialog" aria-label="Carrito"></div></div>
+<div class="sheet" id="dts"><div id="dt" class="dt" role="dialog" aria-label="Detalle"></div></div>
+<div id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),M=n=>'$'+n.toFixed(2);
+const S={coins:250,gems:40,v:'shop',cat:'all',q:'',user:null,cart:{},gift:0,tab:'prod',of:'all',promo:1,ht:'Temporada Leyendas',
+us:{'jugador@thegem.demo':{p:'gem123',role:'player',n:'Jugador'},'admin@thegem.demo':{p:'admin123',role:'admin',n:'Admin'}},
+pr:[
+{id:1,n:'Speed Color Blue',t:'banner',p:2.99,r:'BASICO',img:'Speed_Color_Blue.png',no:'150 monedas',vis:1},
+{id:2,n:'Dark Aurora Blue',t:'banner',p:4.99,r:'EPICA',img:'Dark_Aurora_Blue.png',no:'500 monedas',d:20,vis:1},
+{id:3,n:'Plush Pro!!!',t:'banner',p:5.99,r:'VIP',img:'Plush_Pro!!.png',no:'precio 560 · moneda pendiente',vis:1},
+{id:4,n:'Perla de Leyendas',t:'banner',p:9.99,r:'LEGENDARIO',img:'banner_leyendas_perla.png',no:'120 gemas',d:15,vis:1},
+{id:5,n:'Rosáceo de Leyendas',t:'banner',p:9.99,r:'LEGENDARIO',img:'banner_leyendas_rosaceo.png',no:'120 gemas',vis:1},
+{id:6,n:'Exclusivo de Leyendas',t:'banner',p:12.99,r:'EXCLUSIVO',img:'banner_leyendas_exclusivo.png',no:'140 gemas · limitado',vis:1},
+{id:7,n:'Ruby Pass Leyendas',t:'pass',p:7.99,r:'VIP',img:'banner_rubypass_vip_leyendas.png',no:'demo',vis:1},
+{id:8,n:'Trail Neón Lima',t:'trail',p:3.49,r:'ESPECIAL',img:'',no:'demo',e:'✨',vis:1},
+{id:9,n:'Trail Cian Fantasma',t:'trail',p:3.49,r:'EPICA',img:'',no:'demo',e:'🌠',vis:1},
+{id:10,n:'Cofre Nocturno',t:'chest',p:1.99,r:'ESPECIAL',img:'',no:'contenido pendiente',e:'🎁',vis:1},
+{id:11,n:'Pack 500 gemas',t:'gems',p:4.99,r:'BASICO',img:'',no:'demo',e:'💎',vis:1},
+{id:12,n:'Pack 1200 gemas',t:'gems',p:9.99,r:'ESPECIAL',img:'',no:'demo',e:'💎',d:10,vis:1}],
+car:[{t:'Banners de Leyendas',ids:[4,5,6],vis:3},{t:'Banners clásicos',ids:[1,2,3],vis:3},{t:'Trails y cofres',ids:[8,9,10],vis:3},{t:'Gemas',ids:[11,12],vis:2}],
+od:[{id:'#1042',it:'Dark Aurora Blue',tot:3.99,st:'completed'},{id:'#1043',it:'Pack 500 gemas',tot:4.99,st:'processing'},{id:'#1044',it:'Cofre Nocturno',tot:1.99,st:'pending'},{id:'#1045',it:'Trail Cian Fantasma',tot:3.49,st:'cancelled'}],
+end:{a:Date.now()+9e6,b:Date.now()+3e7}};
+const P=i=>S.pr.find(p=>p.id==i),pz=p=>+(p.p*(1-(p.d||0)/100)).toFixed(2),cnt=()=>Object.values(S.cart).reduce((a,b)=>a+b,0),tot=()=>Object.entries(S.cart).reduce((a,[i,q])=>a+pz(P(i))*q,0);
+const cd=t=>{let s=Math.max(0,(t-Date.now())/1e3|0);return[s/3600|0,(s/60|0)%60,s%60].map(x=>String(x).padStart(2,'0')).join(':')};
+const im=p=>p.img?`<img src="${p.img}" alt="${p.n}" loading="lazy" onerror="this.remove()">`:`<span aria-hidden="true">${p.e||'💠'}</span>`;
+const pc=p=>`<article class="pc" style="--c:var(--${p.r.toLowerCase()})">${p.d?`<span class="off">-${p.d}%</span>`:''}<div class="im" data-a="open" data-i="${p.id}" role="button" tabindex="0" aria-label="Ver detalle de ${p.n}">${im(p)}</div><div class="in"><span class="rar" style="--c:var(--${p.r.toLowerCase()})">${p.r}</span><b>${p.n}</b><span class="mu">${p.t} · ${p.no}</span><div class="row2"><span><b>${M(pz(p))}</b>${p.d?`<span class="old">${M(p.p)}</span>`:''}</span><button class="pri" data-a="add" data-i="${p.id}" aria-label="Agregar ${p.n}">Agregar</button></div></div></article>`;
+const CATS=[['all','✦','Todo'],['trail','🌠','Trails'],['banner','🚩','Banners'],['pass','🎟','Pases'],['chest','🎁','Cofres'],['gems','💎','Gemas']];
+function shop(){
+const cats=`<div class="cats" role="group" aria-label="Categorías" style="overflow-x:auto;gap:6px">${CATS.map(c=>`<button class="cat" data-a="cat" data-i="${c[0]}" aria-pressed="${S.cat==c[0]}"><span>${c[1]}</span>${c[2]}</button>`).join('')}</div>`;
+if(S.q||S.cat!='all'){const l=S.pr.filter(p=>p.vis&&(S.cat=='all'||p.t==S.cat)&&p.n.toLowerCase().includes(S.q.toLowerCase()));
+return cats+'<div style="height:14px"></div><div class="list">'+(l.length?l.map(pc).join(''):`<div class="t emp" style="margin:0 14px">No hay productos.<br>Prueba otra palabra o quita el filtro.<br><button data-a="clr" style="margin-top:8px">Quitar filtros</button></div>`)+'</div>'}
+return `<div class="bento"><div class="t w elite"><img class="bg" src="banner_rubypass_vip_leyendas.png" alt="" onerror="this.remove()"><span class="rar" style="--c:var(--go)">${S.ht.toUpperCase()}</span><h1>Pase Elite</h1><p class="mu">Recompensas del mes y camino por niveles</p><div class="meter" role="progressbar" aria-valuenow="3" aria-valuemax="30" aria-label="Nivel 3 de 30"><i style="width:10%"></i></div><p class="mu">Nivel 3 de 30 · demo</p><button class="pri" data-a="go" data-i="pass" style="margin-top:10px">Ver recompensas</button></div>
+${S.promo?`<div class="t"><span class="mu">Regalo diario</span><div style="font-size:30px">🎁</div><button class="pri" data-a="gift" ${S.gift?'disabled':''} style="width:100%;margin-top:6px">${S.gift?'Reclamado':'Reclamar'}</button></div>
+<div class="t"><span class="mu">Relámpago -20%</span><div class="big" data-e="a">${cd(S.end.a)}</div><b>Dark Aurora Blue</b><button data-a="add" data-i="2" style="width:100%;margin-top:6px">Agregar</button></div>
+<div class="t w row" style="border-color:var(--pk)"><div><b>Exclusivo de Leyendas</b><p class="mu">Edición limitada · termina en <span data-e="b" style="color:var(--li)">${cd(S.end.b)}</span></p></div><button data-a="add" data-i="6">Agregar</button></div>
+<div class="t w row"><div><b>Combo Perla + Rosáceo</b><p class="mu">Ahorra $3 · demo</p></div><button class="pri" data-a="combo">${M(pz(P(4))+pz(P(5))-3)}</button></div>`:''}</div>
+<div style="height:16px"></div>${cats}`+S.car.map(c=>{const l=c.ids.map(P).filter(p=>p&&p.vis).slice(0,c.vis);return l.length?`<h2>${c.t}</h2><div class="shelf">${l.map(pc).join('')}</div>`:''}).join('')+`<p class="mu" style="text-align:center;margin-top:18px"><button data-a="go" data-i="states" style="background:none;border:0;color:var(--cy)">Ver estados demo</button></p>`}
+function pass(){const r=['50 monedas','Banner básico','Trail Neón','100 monedas','Cofre','Perla demo','150 monedas','Gemas x50','Trail Fantasma','Cofre épico'];
+return `<div class="bento" style="margin-bottom:6px"><div class="t w elite"><img class="bg" src="banner_rubypass_vip_leyendas.png" alt="" onerror="this.remove()"><span class="rar" style="--c:var(--go)">PASE DEL MES</span><h1>Pase Elite</h1><p class="mu">Contenido demo. Precio y condiciones pendientes.</p><button class="pri" data-a="add" data-i="7" style="margin-top:10px">Agregar Ruby Pass</button></div>
+<div class="t w"><b>THE GEM Elite</b><p class="mu">Suscripción mensual a pases futuros, por menos que comprarlos uno a uno. Precio: pendiente.</p></div></div>
+<h2>Camino de niveles</h2><div class="path"><b class="mu">Gratis</b><span></span><b class="mu" style="color:var(--go)">Elite</b>${r.map((x,i)=>`<div class="c">${i%2?'—':x}</div><div class="n ${i<3?'d':''}">${i+1}</div><div class="c e">${x}</div>`).join('')}</div>`}
+function checkout(){const it=Object.entries(S.cart);if(!it.length)return`<div class="t emp" style="margin:14px">Tu carrito está vacío.<br>Agrega algo desde la tienda.<br><button data-a="go" data-i="shop" style="margin-top:8px">Ir a la tienda</button></div>`;
+return`<h2>Checkout</h2><div class="t" style="margin:0 14px 12px">${it.map(([i,q])=>`<div class="row"><span>${P(i).n} ×${q}</span><b>${M(pz(P(i))*q)}</b></div>`).join('')}<hr style="border-color:var(--ln);margin:8px 0"><div class="row"><b>Total</b><b class="big">${M(tot())}</b></div></div>
+<form id="cf" class="t" style="margin:0 14px"><label for="a1">Nombre</label><input id="a1" required><label for="a2">Email</label><input id="a2" type="email" required><label for="a3">Tarjeta ficticia</label><input id="a3" inputmode="numeric" placeholder="0000 0000 0000 0000" required><p class="mu" style="margin:8px 0">Simulación: no se cobra ni se guarda nada.</p><button class="pri" style="width:100%">Confirmar compra simulada</button></form>`}
+function login(){return`<h2>Iniciar sesión</h2><form id="lf" class="t" style="margin:0 14px"><label for="l1">Email</label><input id="l1" type="email" required><label for="l2">Contraseña</label><input id="l2" type="password" required><button class="pri" style="width:100%;margin-top:12px">Entrar</button><button type="button" data-a="gg" style="width:100%;margin-top:8px">Continuar con Google (visual)</button><p class="mu" style="margin-top:10px">Jugador: jugador@thegem.demo / gem123<br>Admin: admin@thegem.demo / admin123</p><p id="le" role="alert" style="color:var(--rd)"></p></form>`}
+function profile(){const u=S.user;if(!u)return login();
+return`<h2>Perfil</h2><div class="t row" style="margin:0 14px"><div><b>${u.n}</b><p class="mu">${u.e} · ${u.role}</p></div><button data-a="out">Salir</button></div>
+<h2>Órdenes</h2>${S.od.length?S.od.map(o=>`<div class="t row" style="margin:0 14px 8px"><div><b>${o.id}</b><p class="mu">${o.it} · ${M(o.tot)}</p></div><span class="st ${o.st}">${o.st}</span></div>`).join(''):`<div class="t emp" style="margin:0 14px">Aún no tienes órdenes.<br>Tu primera compra aparecerá aquí.</div>`}
+<h2>Suscripciones</h2><div class="t" style="margin:0 14px"><b>THE GEM Elite</b><p class="mu">Sin suscripción activa. Precio y condiciones pendientes.</p></div>`}
+const RR=['BASICO','ESPECIAL','EPICA','DEMON','VIP','LEGENDARIO','EXCLUSIVO'];
+function admin(){if(!S.user||S.user.role!='admin')return`<div class="t emp" style="margin:14px">Acceso solo para admin.<br><button data-a="go" data-i="profile" style="margin-top:8px">Iniciar sesión</button></div>`;
+const T=[['prod','Productos'],['car','Carruseles'],['ord','Órdenes'],['set','Portada']];let b='';
+if(S.tab=='prod')b=`<form id="np" class="t"><b>Nuevo producto</b><label for="n1">Nombre</label><input id="n1" required><label for="n2">Precio USD demo</label><input id="n2" type="number" step="0.01" min="0" required><label for="n3">Tipo</label><select id="n3">${['trail','banner','pass','chest','gems'].map(x=>`<option>${x}</option>`).join('')}</select><label for="n4">Rareza</label><select id="n4">${RR.map(x=>`<option>${x}</option>`).join('')}</select><label for="n5">Imagen (archivo local)</label><input id="n5"><button class="pri" style="width:100%;margin-top:10px">Crear</button></form>`+S.pr.map((p,i)=>`<div class="t" ${p.vis?'':'style="opacity:.6"'}><div class="row"><b>${p.n}</b><span class="mu">${p.vis?'visible':'oculto'}</span></div><label>Precio</label><input type="number" step="0.01" value="${p.p}" data-ed="p" data-i="${p.id}" aria-label="Precio ${p.n}"><label>Rareza</label><select data-ed="r" data-i="${p.id}" aria-label="Rareza ${p.n}">${RR.map(x=>`<option ${x==p.r?'selected':''}>${x}</option>`).join('')}</select><label>Imagen</label><input value="${p.img}" data-ed="img" data-i="${p.id}" aria-label="Imagen ${p.n}"><div class="row" style="margin-top:8px"><button data-a="mv" data-i="${i}" data-d="-1" aria-label="Subir">↑</button><button data-a="mv" data-i="${i}" data-d="1" aria-label="Bajar">↓</button><button data-a="vis" data-i="${p.id}">${p.vis?'Ocultar':'Mostrar'}</button><button class="dng" data-a="del" data-i="${p.id}">Borrar</button></div></div>`).join('');
+if(S.tab=='car')b=S.car.map((c,k)=>`<div class="t"><b>${c.t}</b><label>Cantidad visible</label><input type="number" min="1" max="12" value="${c.vis}" data-cv="${k}" aria-label="Cantidad visible ${c.t}">${c.ids.map((id,i)=>`<div class="row" style="margin-top:6px"><span>${P(id)?P(id).n:'(borrado)'}</span><span><button data-a="cu" data-k="${k}" data-i="${i}" data-d="-1" aria-label="Subir">↑</button> <button data-a="cu" data-k="${k}" data-i="${i}" data-d="1" aria-label="Bajar">↓</button> <button class="dng" data-a="cr" data-k="${k}" data-i="${i}" aria-label="Quitar">✕</button></span></div>`).join('')}<label>Añadir producto</label><select data-ca="${k}" aria-label="Añadir a ${c.t}"><option value="">Elegir…</option>${S.pr.filter(p=>!c.ids.includes(p.id)).map(p=>`<option value="${p.id}">${p.n}</option>`).join('')}</select></div>`).join('');
+if(S.tab=='ord')b=`<div class="t"><label for="of">Filtrar por estado</label><select id="of">${['all','pending','processing','completed','cancelled'].map(x=>`<option ${x==S.of?'selected':''}>${x}</option>`).join('')}</select></div>`+S.od.filter(o=>S.of=='all'||o.st==S.of).map(o=>`<div class="t"><div class="row"><b>${o.id} · ${o.it}</b><span class="st ${o.st}">${o.st}</span></div><label>Cambiar estado</label><select data-os="${o.id}" aria-label="Estado ${o.id}">${['pending','processing','completed','cancelled'].map(x=>`<option ${x==o.st?'selected':''}>${x}</option>`).join('')}</select></div>`).join('');
+if(S.tab=='set')b=`<div class="t"><label for="ht">Título de portada</label><input id="ht" value="${S.ht}" data-set="ht"><label style="display:flex;gap:10px;align-items:center;margin-top:12px"><input type="checkbox" style="width:24px;min-height:24px" ${S.promo?'checked':''} data-set="promo"> Mostrar promociones</label></div>`;
+return`<h2>Panel admin</h2><div class="pills">${T.map(t=>`<button class="pill" aria-pressed="${S.tab==t[0]}" data-a="at" data-i="${t[0]}">${t[1]}</button>`).join('')}</div>${b}`}
+function states(){return`<h2>Estados</h2><div class="t" style="margin:0 14px 10px"><b>Cargando</b><div class="sk" style="margin:10px 0"></div><div class="sk" style="width:60%"></div><div class="sp" style="margin-top:12px"></div></div>
+<div class="t emp" style="margin:0 14px 10px">No hay productos.<br>Cambia la búsqueda o quita los filtros.</div>
+<div class="t emp" style="margin:0 14px 10px">Tu carrito está vacío.<br>Agrega algo desde la tienda.</div>
+<div class="t emp" style="margin:0 14px 10px">No tienes órdenes todavía.<br>Tu primera compra aparecerá aquí.</div>
+<div class="t" style="margin:0 14px;border-color:var(--rd)"><b style="color:var(--rd)">No pudimos cargar la tienda</b><p class="mu">Revisa tu conexión e inténtalo otra vez. Si sigue igual, vuelve en unos minutos.</p><button class="pri" data-a="go" data-i="shop" style="margin-top:8px">Reintentar</button></div>`}
+const V={shop,pass,checkout,profile,admin,states};
+function cartUI(){const it=Object.entries(S.cart);$('#cn').textContent=cnt();$('#shc').innerHTML=`<div class="row"><h3>Carrito</h3><button data-a="close" aria-label="Cerrar">✕</button></div>`+(it.length?it.map(([i,q])=>{const p=P(i);return`<div class="ci"><div class="im">${im(p)}</div><div><b>${p.n}</b><br><span class="mu">${M(pz(p))}</span></div><div class="q"><button data-a="dec" data-i="${i}" aria-label="Menos">−</button><b>${q}</b><button data-a="inc" data-i="${i}" aria-label="Más">+</button><button class="dng" data-a="rm" data-i="${i}" aria-label="Quitar">✕</button></div></div>`}).join('')+`<div class="row" style="margin:12px 0"><b>Total</b><b class="big">${M(tot())}</b></div><button class="pri" data-a="pay" style="width:100%">Proceder con el pago</button>`:`<p class="emp" style="padding:20px">Tu carrito está vacío.<br>Agrega algo desde la tienda.</p><button class="pri" disabled style="width:100%">Proceder con el pago</button>`)}
+function nav(){const a=S.user&&S.user.role=='admin',t=[['shop','🏠','Tienda'],['pass','🎟','Elite',1],['profile','👤','Perfil']];if(a)t.push(['admin','🛠','Admin']);$('nav.tab').innerHTML=t.map(x=>`<button class="${x[3]?'mid':''}" data-a="go" data-i="${x[0]}" ${S.v==x[0]?'aria-current="page"':''}>${x[3]?`<span>${x[1]}</span>`:`<span style="font-size:20px">${x[1]}</span>`}${x[2]}</button>`).join('')}
+function R(){$('#bal').textContent='🪙 '+S.coins+' · 💎 '+S.gems;document.querySelectorAll('.v').forEach(e=>e.classList.toggle('on',e.id=='v-'+S.v));$('#v-'+S.v).innerHTML=S.v=='profile'&&!S.user?login():V[S.v]();nav();cartUI()}
+const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',1700)};
+const add=i=>{S.cart[i]=(S.cart[i]||0)+1;toast('Agregado al carrito');cartUI()};
+function openD(i){const p=P(i);$('#dt').innerHTML=`<div class="row"><span class="rar" style="--c:var(--${p.r.toLowerCase()})">${p.r}</span><button data-a="close" aria-label="Cerrar">✕</button></div><div class="im">${im(p)}</div><h3>${p.n}</h3><p class="mu" style="margin:4px 0 12px">${p.t} · ${p.no}</p><div class="row"><span class="big">${M(pz(p))}${p.d?`<span class="old">${M(p.p)}</span>`:''}</span><button class="pri" data-a="addc" data-i="${p.id}">Agregar al carrito</button></div>`;$('#dts').classList.add('on')}
+const sw=(a,i,d)=>{const j=i+d;if(j>=0&&j<a.length)[a[i],a[j]]=[a[j],a[i]]};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,i=b.dataset.i,d=+b.dataset.d,k=+b.dataset.k;
+if(a=='add')add(i);else if(a=='cat'){S.cat=i;R()}else if(a=='clr'){S.cat='all';S.q='';$('#q').value='';R()}
+else if(a=='go'){S.v=i;$('#sh').classList.remove('on');R();scrollTo(0,0)}
+else if(a=='srch'){$('#sb').classList.toggle('on');$('#q').focus()}
+else if(a=='cart'){cartUI();$('#sh').classList.add('on')}else if(a=='close'){$('#sh').classList.remove('on');$('#dts').classList.remove('on')}else if(a=='open')openD(i);else if(a=='addc'){add(i);$('#dts').classList.remove('on')}
+else if(a=='inc'){S.cart[i]++;cartUI()}else if(a=='dec'){if(--S.cart[i]<1)delete S.cart[i];cartUI()}else if(a=='rm'){delete S.cart[i];cartUI()}
+else if(a=='pay'){if(!cnt())return;$('#sh').classList.remove('on');S.v='checkout';R();scrollTo(0,0)}
+else if(a=='gift'){S.gift=1;S.coins+=50;toast('+50 monedas (demo)');R()}else if(a=='combo'){add(4);add(5)}else if(a=='gg')toast('Botón visual: sin Google real');
+else if(a=='out'){S.user=null;S.v='shop';R()}else if(a=='at'){S.tab=i;R()}
+else if(a=='mv'){sw(S.pr,+i,d);R()}else if(a=='vis'){P(i).vis=P(i).vis?0:1;R()}else if(a=='del'){S.pr=S.pr.filter(p=>p.id!=i);delete S.cart[i];R()}
+else if(a=='cu'){sw(S.car[k].ids,+i,d);R()}else if(a=='cr'){S.car[k].ids.splice(+i,1);R()}});
+document.addEventListener('change',e=>{const t=e.target,D=t.dataset;
+if(D.ed){const p=P(D.i);p[D.ed]=D.ed=='p'?+t.value:t.value}else if(D.cv)S.car[+D.cv].vis=Math.max(1,+t.value);
+else if(D.ca!=null&&t.value){S.car[+D.ca].ids.push(+t.value);R()}else if(D.os){S.od.find(o=>o.id==D.os).st=t.value;R()}
+else if(t.id=='of'){S.of=t.value;R()}else if(D.set){S[D.set]=t.type=='checkbox'?t.checked:t.value}});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target.id;
+if(f=='lf'){const m=$('#l1').value.trim(),u=S.us[m];if(u&&u.p==$('#l2').value){S.user={...u,e:m};S.v=u.role=='admin'?'admin':'profile';R()}else $('#le').textContent='Email o contraseña incorrectos. Usa las credenciales demo.'}
+else if(f=='cf'){if(!cnt())return;S.od.unshift({id:'#'+(1046+S.od.length),it:Object.keys(S.cart).map(i=>P(i).n).join(', '),tot:tot(),st:'pending'});S.cart={};$('#v-checkout').innerHTML=`<div class="t" style="margin:14px;border-color:var(--li)"><h3 style="color:var(--li)">Compra simulada confirmada</h3><p class="mu" style="margin:8px 0">No se cobró nada. Esto es solo una demo.</p><button class="pri" data-a="go" data-i="shop">Volver a la tienda</button></div>`;cartUI()}
+else if(f=='np'){S.pr.push({id:Date.now()%1e6,n:$('#n1').value,p:+$('#n2').value,t:$('#n3').value,r:$('#n4').value,img:$('#n5').value,no:'demo',e:'💠',vis:1});R()}});
+$('#q').addEventListener('input',e=>{S.q=e.target.value;S.v='shop';R();$('#q').focus()});
+$('#dts').addEventListener('click',e=>{if(e.target.id=='dts')e.target.classList.remove('on')});
+document.addEventListener('keydown',e=>{const b=e.target.closest&&e.target.closest('[role=button][data-a]');if(b&&(e.key=='Enter'||e.key==' ')){e.preventDefault();b.click()}});
+$('#sh').addEventListener('click',e=>{if(e.target.id=='sh')$('#sh').classList.remove('on')});
+setInterval(()=>document.querySelectorAll('[data-e]').forEach(e=>e.textContent=cd(S.end[e.dataset.e])),1000);
+R();
+</script></body></html>
