@@ -80,6 +80,15 @@ export function CustomerMobileLayout() {
           Carrito
         </NavLink>
         <NavLink
+          to="/elite"
+          className={({ isActive }) =>
+            cn(TAB_CLASS, isActive && 'text-accent-gold')
+          }
+        >
+          <span aria-hidden="true" className="text-xl">✦</span>
+          Elite
+        </NavLink>
+        <NavLink
           to={user ? '/orders' : '/login'}
           className={({ isActive }) =>
             cn(TAB_CLASS, isActive && 'text-accent-cyan')
