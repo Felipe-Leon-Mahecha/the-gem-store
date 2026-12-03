@@ -68,6 +68,13 @@ export interface StorefrontSection {
   visibleCount: number
 }
 
+export interface FlashOffer {
+  id: string
+  productId: string
+  discountPercent: number
+  endsAt: string
+}
+
 export interface StorefrontConfig {
   seasonTitle: string
   showPromos: boolean

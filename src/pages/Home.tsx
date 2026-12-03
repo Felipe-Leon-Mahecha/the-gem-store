@@ -4,6 +4,8 @@ import type { Product, ProductCategory, Rarity } from '../types/domain'
 import { useCatalog } from '../features/products/hooks/useCatalog'
 import { ProductRail } from '../features/products/components/ProductRail'
 import { useCart } from '../features/cart/hooks/useCart'
+import { FlashOfferBanner } from '../features/promos/components/FlashOfferBanner'
+import { useFlashOffer } from '../features/promos/hooks/useFlashOffer'
 import { useToast } from '../shared/hooks/useToast'
 import { useIsDesktop } from '../shared/hooks/useMediaQuery'
 import { Button } from '../shared/components/Button'
@@ -52,6 +54,7 @@ const RARITY_ACTIVE: Record<Rarity, string> = {
 
 export default function Home() {
   const { products, storefront, loading, error, reload } = useCatalog()
+  const { offer } = useFlashOffer()
   const { addItem } = useCart()
   const { showToast } = useToast()
   const isDesktop = useIsDesktop()
@@ -126,6 +129,11 @@ export default function Home() {
     return pool.filter((product) => product.id !== featured?.id).slice(0, 4)
   }, [sections, visibleProducts, featured])
 
+  const flashProduct = useMemo(
+    () => (offer ? byId.get(offer.productId) ?? null : null),
+    [offer, byId],
+  )
+
   const handleAdd = (product: Product) => {
     addItem(product)
     showToast(`${product.name} agregado al carrito`)
@@ -157,6 +165,11 @@ export default function Home() {
       />
     )
   }
+
+  const flashBanner =
+    storefront.showPromos && offer && flashProduct ? (
+      <FlashOfferBanner offer={offer} product={flashProduct} onAdd={handleAdd} />
+    ) : null
 
   const filterPanel = (
     <div className="space-y-4">
@@ -365,6 +378,8 @@ export default function Home() {
               </article>
             ) : null}
 
+            {flashBanner}
+
             {sections.map((section) => (
               <section key={section.id} className="space-y-2.5" aria-label={section.title}>
                 <div className="flex items-end justify-between">
@@ -502,6 +517,8 @@ export default function Home() {
                 </div>
               </section>
             ) : null}
+
+            {flashBanner}
 
             {sections.map((section) => (
               <ProductRail
