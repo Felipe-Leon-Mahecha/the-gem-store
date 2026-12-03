@@ -1,4 +1,5 @@
 import type {
+  Combo,
   Order,
   Product,
   StorefrontConfig,
@@ -198,6 +199,37 @@ export const seedProducts: Product[] = [
     stock: 9,
     exclusive: false,
     visible: true,
+  },
+]
+
+export const seedCombos: Combo[] = [
+  {
+    id: 'combo-leyendas',
+    name: 'Combo Leyendas',
+    description: 'Los tres banners de la Temporada Leyendas en un solo pack.',
+    productIds: ['perla-leyendas', 'rosaceo-leyendas', 'exclusivo-leyendas'],
+    price: 28.99,
+  },
+  {
+    id: 'combo-iniciacion',
+    name: 'Combo Iniciación',
+    description: 'Un banner clásico, un trail y un banner épico para empezar.',
+    productIds: ['speed-color-blue', 'dark-aurora-blue', 'trail-neon-lima'],
+    price: 8.99,
+  },
+  {
+    id: 'combo-cofres',
+    name: 'Combo Cofres',
+    description: 'Dos cofres y un trail carmesí para variar tu colección.',
+    productIds: ['cofre-nocturno', 'cofre-leyendas', 'trail-rubi-carmesi'],
+    price: 9.99,
+  },
+  {
+    id: 'combo-vip',
+    name: 'Combo VIP',
+    description: 'Plush Pro y el Ruby Pass Leyendas con precio de pack.',
+    productIds: ['plush-pro', 'ruby-pass-leyendas'],
+    price: 11.99,
   },
 ]
 

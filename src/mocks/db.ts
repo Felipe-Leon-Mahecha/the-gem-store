@@ -1,4 +1,5 @@
 import {
+  seedCombos,
   seedOrders,
   seedProducts,
   seedStorefront,
@@ -6,7 +7,7 @@ import {
   type StoredOrder,
   type StoredUser,
 } from './seed'
-import type { Product, StorefrontConfig } from '../types/domain'
+import type { Combo, Product, StorefrontConfig } from '../types/domain'
 
 /**
  * Persistencia mock en localStorage con try/catch.
@@ -21,6 +22,7 @@ const KEYS = {
   products: 'products',
   orders: 'orders',
   storefront: 'storefront',
+  combos: 'combos',
   dailyGifts: 'daily-gifts',
   session: 'session',
   seedVersion: 'seed-version',
@@ -76,6 +78,7 @@ export function resetMockDb(): void {
   writeStore(KEYS.products, seedProducts)
   writeStore(KEYS.orders, seedOrders)
   writeStore(KEYS.storefront, seedStorefront)
+  writeStore(KEYS.combos, seedCombos)
   writeStore(KEYS.dailyGifts, {})
   writeStore(KEYS.seedVersion, SEED_VERSION)
   removeItem(PREFIX + KEYS.session)
@@ -121,6 +124,15 @@ export function readStorefront(): StorefrontConfig {
 
 export function saveStorefront(config: StorefrontConfig): void {
   writeStore(KEYS.storefront, config)
+}
+
+export function readCombos(): Combo[] {
+  ensureSeeded()
+  return readStore<Combo[]>(KEYS.combos, seedCombos)
+}
+
+export function saveCombos(combos: Combo[]): void {
+  writeStore(KEYS.combos, combos)
 }
 
 export function readDailyGifts(): Record<string, string> {

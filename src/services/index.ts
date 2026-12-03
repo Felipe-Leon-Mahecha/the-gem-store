@@ -4,8 +4,10 @@ import type { StorefrontService } from '../features/products/services/storefront
 import type { OrderService } from '../features/orders/services/orderService'
 import type { RewardService } from '../features/rewards/services/rewardService'
 import type { FlashOfferService } from '../features/promos/services/flashOfferService'
+import type { ComboService } from '../features/combos/services/comboService'
 import {
   mockAuthService,
+  mockComboService,
   mockFlashOfferService,
   mockOrderService,
   mockProductService,
@@ -24,3 +26,4 @@ export const storefrontService: StorefrontService = mockStorefrontService
 export const orderService: OrderService = mockOrderService
 export const rewardService: RewardService = mockRewardService
 export const flashOfferService: FlashOfferService = mockFlashOfferService
+export const comboService: ComboService = mockComboService

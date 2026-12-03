@@ -1,9 +1,12 @@
 import { useMemo, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import type { Product, ProductCategory, Rarity } from '../types/domain'
+import type { Combo, Product, ProductCategory, Rarity } from '../types/domain'
 import { useCatalog } from '../features/products/hooks/useCatalog'
 import { ProductRail } from '../features/products/components/ProductRail'
 import { useCart } from '../features/cart/hooks/useCart'
+import { ComboCard } from '../features/combos/components/ComboCard'
+import { useCombos } from '../features/combos/hooks/useCombos'
+import { comboToProduct } from '../features/combos/utils/combo'
 import { FlashOfferBanner } from '../features/promos/components/FlashOfferBanner'
 import { useFlashOffer } from '../features/promos/hooks/useFlashOffer'
 import { useToast } from '../shared/hooks/useToast'
@@ -55,6 +58,7 @@ const RARITY_ACTIVE: Record<Rarity, string> = {
 export default function Home() {
   const { products, storefront, loading, error, reload } = useCatalog()
   const { offer } = useFlashOffer()
+  const { combos } = useCombos()
   const { addItem } = useCart()
   const { showToast } = useToast()
   const isDesktop = useIsDesktop()
@@ -134,9 +138,19 @@ export default function Home() {
     [offer, byId],
   )
 
+  const availableCombos = useMemo(
+    () => combos.filter((combo) => combo.productIds.every((productId) => byId.has(productId))),
+    [combos, byId],
+  )
+
   const handleAdd = (product: Product) => {
     addItem(product)
     showToast(`${product.name} agregado al carrito`)
+  }
+
+  const handleAddCombo = (combo: Combo) => {
+    addItem(comboToProduct(combo, visibleProducts))
+    showToast(`${combo.name} agregado al carrito`)
   }
 
   const clearFilters = () => {
@@ -169,6 +183,28 @@ export default function Home() {
   const flashBanner =
     storefront.showPromos && offer && flashProduct ? (
       <FlashOfferBanner offer={offer} product={flashProduct} onAdd={handleAdd} />
+    ) : null
+
+  const comboSection =
+    availableCombos.length > 0 ? (
+      <section aria-label="Combos" className="space-y-2.5">
+        <div>
+          <h2 className="text-lg font-extrabold">Combos</h2>
+          <p className="text-xs text-content-muted">
+            Packs con precio cerrado: pagas menos que comprando por separado.
+          </p>
+        </div>
+        <div className="no-scrollbar -mx-3.5 flex gap-3 overflow-x-auto px-3.5 pb-1 md:mx-0 md:flex-wrap md:px-0">
+          {availableCombos.map((combo) => (
+            <ComboCard
+              key={combo.id}
+              combo={combo}
+              products={visibleProducts}
+              onAdd={handleAddCombo}
+            />
+          ))}
+        </div>
+      </section>
     ) : null
 
   const filterPanel = (
@@ -380,6 +416,8 @@ export default function Home() {
 
             {flashBanner}
 
+            {comboSection}
+
             {sections.map((section) => (
               <section key={section.id} className="space-y-2.5" aria-label={section.title}>
                 <div className="flex items-end justify-between">
@@ -519,6 +557,8 @@ export default function Home() {
             ) : null}
 
             {flashBanner}
+
+            {comboSection}
 
             {sections.map((section) => (
               <ProductRail

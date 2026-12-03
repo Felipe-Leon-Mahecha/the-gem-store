@@ -75,6 +75,16 @@ export interface FlashOffer {
   endsAt: string
 }
 
+export interface Combo {
+  id: string
+  name: string
+  description: string
+  productIds: string[]
+  /** Precio cerrado del pack, en dinero real simulado. */
+  price: number
+  imageUrl?: string
+}
+
 export interface StorefrontConfig {
   seasonTitle: string
   showPromos: boolean
