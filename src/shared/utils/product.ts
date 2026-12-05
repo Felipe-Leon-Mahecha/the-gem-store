@@ -1,4 +1,11 @@
-import type { Product, ProductCategory, Rarity } from '../../types/domain'
+import type { Product, Rarity } from '../../types/domain'
+import {
+  CATEGORY_EMOJI,
+  CATEGORY_LABELS,
+  PRODUCT_CATEGORIES,
+} from '../../features/products/categories'
+
+export { CATEGORY_EMOJI, CATEGORY_LABELS }
 
 /** Precio final aplicando el descuento opcional, redondeado a centavos. */
 export function getFinalPrice(
@@ -7,20 +14,6 @@ export function getFinalPrice(
   const discount = product.discountPercent ?? 0
   const clamped = Math.min(Math.max(discount, 0), 100)
   return Math.round(product.price * (1 - clamped / 100) * 100) / 100
-}
-
-export const CATEGORY_LABELS: Record<ProductCategory, string> = {
-  trail: 'Trails',
-  banner: 'Banners',
-  pass: 'Pases',
-  chest: 'Cofres',
-}
-
-export const CATEGORY_EMOJI: Record<ProductCategory, string> = {
-  trail: '🌠',
-  banner: '🚩',
-  pass: '🎟️',
-  chest: '🎁',
 }
 
 export const RARITIES: Rarity[] = [
@@ -32,3 +25,9 @@ export const RARITIES: Rarity[] = [
   'LEGENDARIO',
   'EXCLUSIVO',
 ]
+
+export const CATEGORY_OPTIONS = PRODUCT_CATEGORIES.map((category) => ({
+  value: category.id,
+  label: category.label,
+  icon: CATEGORY_EMOJI[category.id],
+}))

@@ -38,7 +38,7 @@ export function comboToProduct(combo: Combo, products: Product[]): Product {
     name: combo.name,
     description: combo.description,
     price: combo.price,
-    category: 'chest',
+    category: 'banner',
     rarity: 'LEGENDARIO',
     imageUrl: combo.imageUrl ?? included[0]?.imageUrl ?? '',
     stock,

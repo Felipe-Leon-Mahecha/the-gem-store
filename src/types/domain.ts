@@ -10,7 +10,7 @@ export type Rarity =
   | 'LEGENDARIO'
   | 'EXCLUSIVO'
 
-export type ProductCategory = 'trail' | 'banner' | 'pass' | 'chest'
+export type ProductCategory = 'banner' | 'pass'
 
 export type OrderStatus = 'pending' | 'processing' | 'completed' | 'cancelled'
 
@@ -25,6 +25,8 @@ export interface Product {
   category: ProductCategory
   rarity: Rarity
   imageUrl: string
+  /** Versión 640 px para tarjetas; si falta se usa imageUrl. */
+  thumbnailUrl?: string
   stock: number
   exclusive: boolean
   startsAt?: string

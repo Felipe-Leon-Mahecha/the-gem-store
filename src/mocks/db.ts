@@ -15,7 +15,7 @@ import type { Combo, Product, StorefrontConfig } from '../types/domain'
  */
 
 const PREFIX = 'thegem.'
-const SEED_VERSION = '1'
+const SEED_VERSION = '2'
 
 const KEYS = {
   users: 'users',

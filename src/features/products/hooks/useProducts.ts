@@ -22,9 +22,9 @@ export function useProducts() {
 
     productService
       .list()
-      .then((data) => {
+      .then((page) => {
         if (!active) return
-        setState({ requestKey: reloadKey, products: data, error: null })
+        setState({ requestKey: reloadKey, products: page.items, error: null })
       })
       .catch((cause: unknown) => {
         if (!active) return
