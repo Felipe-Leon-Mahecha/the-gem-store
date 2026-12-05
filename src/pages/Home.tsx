@@ -2,6 +2,9 @@ import { useMemo, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import type { Combo, Product, ProductCategory, Rarity } from '../types/domain'
 import { useCatalog } from '../features/products/hooks/useCatalog'
+import { useProducts } from '../features/products/hooks/useProducts'
+import { useProduct } from '../features/products/hooks/useProduct'
+import type { ProductSort } from '../features/products/services/productService'
 import { ProductRail } from '../features/products/components/ProductRail'
 import { useCart } from '../features/cart/hooks/useCart'
 import { ComboCard } from '../features/combos/components/ComboCard'
@@ -21,18 +24,18 @@ import { RarityBadge } from '../shared/components/RarityBadge'
 import { Select } from '../shared/components/Select'
 import { Skeleton, SkeletonCard } from '../shared/components/Skeleton'
 import { cn } from '../shared/utils/cn'
-import { CATEGORY_EMOJI, RARITIES, getFinalPrice } from '../shared/utils/product'
+import { RARITIES } from '../shared/utils/product'
+import { CATEGORY_OPTIONS } from '../shared/utils/product'
 
 type CategoryFilter = ProductCategory | 'all'
 type RarityFilter = Rarity | 'all'
-type SortOption = 'rel' | 'asc' | 'desc' | 'off'
+type SortOption = ProductSort
 
-const CATEGORY_OPTIONS: Array<{ value: CategoryFilter; label: string; icon: string }> = [
+const PAGE_SIZE = 12
+
+const CATEGORY_FILTERS: Array<{ value: CategoryFilter; label: string; icon: string }> = [
   { value: 'all', label: 'Todo', icon: '✦' },
-  { value: 'trail', label: 'Trails', icon: CATEGORY_EMOJI.trail },
-  { value: 'banner', label: 'Banners', icon: CATEGORY_EMOJI.banner },
-  { value: 'pass', label: 'Pases', icon: CATEGORY_EMOJI.pass },
-  { value: 'chest', label: 'Cofres', icon: CATEGORY_EMOJI.chest },
+  ...CATEGORY_OPTIONS,
 ]
 
 const RARITY_CHIP: Record<Rarity, string> = {
@@ -56,64 +59,52 @@ const RARITY_ACTIVE: Record<Rarity, string> = {
 }
 
 export default function Home() {
-  const { products, storefront, loading, error, reload } = useCatalog()
-  const { offer } = useFlashOffer()
-  const { combos } = useCombos()
-  const { addItem } = useCart()
-  const { showToast } = useToast()
-  const isDesktop = useIsDesktop()
-  const navigate = useNavigate()
   const [searchParams] = useSearchParams()
-
-  const query = (searchParams.get('q') ?? '').trim()
   const [category, setCategory] = useState<CategoryFilter>('all')
   const [rarity, setRarity] = useState<RarityFilter>('all')
   const [sort, setSort] = useState<SortOption>('rel')
   const [heroId, setHeroId] = useState<string | null>(null)
 
-  const visibleProducts = useMemo(
-    () => products.filter((product) => product.visible),
-    [products],
-  )
+  const query = (searchParams.get('q') ?? '').trim()
+
+  // Catálogo paginado: el filtrado, la búsqueda y el orden los resuelve el
+  // servicio (igual que lo haría Firestore con limit/startAfter).
+  const catalog = useCatalog({
+    category: category === 'all' ? undefined : category,
+    search: query || undefined,
+    rarity: rarity === 'all' ? undefined : rarity,
+    sort,
+    pageSize: PAGE_SIZE,
+  })
+  // Lista completa solo para resolver las secciones curadas de la portada,
+  // el destacado y los combos. La grilla principal usa `catalog.products`.
+  const full = useProducts()
+
+  const { offer } = useFlashOffer()
+  const { product: flashProduct } = useProduct(offer?.productId)
+  const { combos } = useCombos()
+  const { addItem } = useCart()
+  const { showToast } = useToast()
+  const isDesktop = useIsDesktop()
+  const navigate = useNavigate()
+
+  const storefront = catalog.storefront
+  const results = catalog.products
+  const allProducts = full.products
+  const loading = catalog.loading || full.loading
+  const error = catalog.error ?? full.error
+
+  const reload = () => {
+    catalog.reload()
+    full.reload()
+  }
 
   const byId = useMemo(
-    () => new Map(visibleProducts.map((product) => [product.id, product])),
-    [visibleProducts],
+    () => new Map(allProducts.map((product) => [product.id, product])),
+    [allProducts],
   )
 
   const isFiltering = query.length > 0 || category !== 'all' || rarity !== 'all'
-
-  const results = useMemo(() => {
-    const normalizedQuery = query.toLowerCase()
-    const list = visibleProducts.filter(
-      (product) =>
-        (category === 'all' || product.category === category) &&
-        (rarity === 'all' || product.rarity === rarity) &&
-        product.name.toLowerCase().includes(normalizedQuery),
-    )
-
-    if (sort === 'asc') {
-      return [...list].sort((a, b) => getFinalPrice(a) - getFinalPrice(b))
-    }
-    if (sort === 'desc') {
-      return [...list].sort((a, b) => getFinalPrice(b) - getFinalPrice(a))
-    }
-    if (sort === 'off') {
-      return [...list].sort(
-        (a, b) => (b.discountPercent ?? 0) - (a.discountPercent ?? 0),
-      )
-    }
-    return list
-  }, [visibleProducts, category, rarity, query, sort])
-
-  const featured = useMemo(() => {
-    if (heroId) {
-      const chosen = byId.get(heroId)
-      if (chosen) return chosen
-    }
-    const configured = storefront ? byId.get(storefront.featuredProductId) : undefined
-    return configured ?? visibleProducts[0] ?? null
-  }, [heroId, byId, storefront, visibleProducts])
 
   const sections = useMemo(() => {
     if (!storefront) return []
@@ -128,15 +119,19 @@ export default function Home() {
       .filter((section) => section.products.length > 0)
   }, [storefront, byId])
 
-  const heroThumbs = useMemo(() => {
-    const pool = sections[0]?.products ?? visibleProducts
-    return pool.filter((product) => product.id !== featured?.id).slice(0, 4)
-  }, [sections, visibleProducts, featured])
+  const featured = useMemo(() => {
+    if (heroId) {
+      const chosen = byId.get(heroId)
+      if (chosen) return chosen
+    }
+    const configured = storefront ? byId.get(storefront.featuredProductId) : undefined
+    return configured ?? allProducts[0] ?? null
+  }, [heroId, byId, storefront, allProducts])
 
-  const flashProduct = useMemo(
-    () => (offer ? byId.get(offer.productId) ?? null : null),
-    [offer, byId],
-  )
+  const heroThumbs = useMemo(() => {
+    const pool = sections[0]?.products ?? allProducts
+    return pool.filter((product) => product.id !== featured?.id).slice(0, 4)
+  }, [sections, allProducts, featured])
 
   const availableCombos = useMemo(
     () => combos.filter((combo) => combo.productIds.every((productId) => byId.has(productId))),
@@ -149,7 +144,7 @@ export default function Home() {
   }
 
   const handleAddCombo = (combo: Combo) => {
-    addItem(comboToProduct(combo, visibleProducts))
+    addItem(comboToProduct(combo, allProducts))
     showToast(`${combo.name} agregado al carrito`)
   }
 
@@ -160,7 +155,9 @@ export default function Home() {
     navigate('/')
   }
 
-  if (loading) return <HomeSkeleton desktop={isDesktop} />
+  if (loading && results.length === 0 && allProducts.length === 0) {
+    return <HomeSkeleton desktop={isDesktop} />
+  }
 
   if (error) {
     return (
@@ -170,7 +167,22 @@ export default function Home() {
     )
   }
 
-  if (!storefront || visibleProducts.length === 0) {
+  if (!storefront) {
+    return (
+      <EmptyState
+        icon="🏬"
+        title="La tienda no está disponible"
+        description="No pudimos cargar la portada. Vuelve a intentarlo."
+        action={
+          <Button variant="primary" onClick={reload}>
+            Reintentar
+          </Button>
+        }
+      />
+    )
+  }
+
+  if (!isFiltering && allProducts.length === 0) {
     return (
       <EmptyState
         icon="🏬"
@@ -199,7 +211,7 @@ export default function Home() {
             <ComboCard
               key={combo.id}
               combo={combo}
-              products={visibleProducts}
+              products={allProducts}
               onAdd={handleAddCombo}
             />
           ))}
@@ -214,11 +226,7 @@ export default function Home() {
           Explorar
         </h2>
         <div className="flex flex-col gap-0.5" role="group" aria-label="Categorías">
-          {CATEGORY_OPTIONS.map((option) => {
-            const count =
-              option.value === 'all'
-                ? visibleProducts.length
-                : visibleProducts.filter((product) => product.category === option.value).length
+          {CATEGORY_FILTERS.map((option) => {
             const active = category === option.value
 
             return (
@@ -235,9 +243,6 @@ export default function Home() {
               >
                 <span aria-hidden="true">{option.icon}</span>
                 {option.label}
-                <em className="ml-auto rounded-pill bg-surface-2 px-2 py-0.5 text-xs not-italic">
-                  {count}
-                </em>
               </button>
             )
           })}
@@ -293,16 +298,34 @@ export default function Home() {
           Ver mi saldo →
         </Link>
       </div>
+
+      <div className="rounded-card border border-accent-pink/40 bg-gradient-to-br from-[#2a1022] to-surface p-4">
+        <span className="font-display text-[10px] font-extrabold uppercase tracking-widest text-accent-pink">
+          Premium
+        </span>
+        <p className="mt-1 text-sm text-content">
+          Banners VIP y ediciones exclusivas de THE GEM.
+        </p>
+        <Link
+          to="/premium"
+          className="focus-ring mt-2 inline-block text-sm font-bold text-accent-pink hover:underline"
+        >
+          Ver apartado premium →
+        </Link>
+      </div>
     </div>
   )
 
   const resultsHeader = (
     <div className="flex flex-wrap items-end justify-between gap-3">
       <div>
-        <h2 className="text-xl font-extrabold text-content">Resultados</h2>
+        <h2 className="text-xl font-extrabold text-content">
+          {isFiltering ? 'Resultados' : 'Catálogo completo'}
+        </h2>
         <p className="text-sm text-content-muted">
           {results.length} {results.length === 1 ? 'producto' : 'productos'}
           {query ? ` · “${query}”` : ''}
+          {catalog.nextCursor ? ' · hay más disponibles' : ''}
         </p>
       </div>
       <div className="flex flex-wrap items-end gap-2">
@@ -315,7 +338,7 @@ export default function Home() {
           <option value="rel">Relevancia</option>
           <option value="asc">Precio: menor a mayor</option>
           <option value="desc">Precio: mayor a menor</option>
-          <option value="off">Mayor descuento</option>
+          <option value="discount">Mayor descuento</option>
         </Select>
         <Button variant="secondary" onClick={clearFilters}>
           Quitar filtros
@@ -324,11 +347,46 @@ export default function Home() {
     </div>
   )
 
+  const loadMoreControl = (
+    <div className="flex flex-col items-center gap-2 pt-2">
+      {catalog.nextCursor ? (
+        <Button
+          variant="secondary"
+          loading={catalog.loadingMore}
+          onClick={() => void catalog.loadMore()}
+        >
+          Cargar más productos
+        </Button>
+      ) : results.length > 0 ? (
+        <p className="text-xs text-content-muted">
+          {isFiltering ? 'Fin de los resultados.' : 'Has visto todo el catálogo.'}
+        </p>
+      ) : null}
+    </div>
+  )
+
+  const noResults = (
+    <EmptyState
+      icon="🔍"
+      title="No hay productos"
+      description="Prueba otra palabra o quita los filtros."
+      action={
+        <Button variant="primary" onClick={clearFilters}>
+          Quitar filtros
+        </Button>
+      }
+    />
+  )
+
   if (!isDesktop) {
     return (
       <div className="space-y-6">
-        <div className="no-scrollbar -mx-3.5 flex gap-1 overflow-x-auto px-3.5" role="group" aria-label="Categorías">
-          {CATEGORY_OPTIONS.map((option) => (
+        <div
+          className="no-scrollbar -mx-3.5 flex gap-1 overflow-x-auto px-3.5"
+          role="group"
+          aria-label="Categorías"
+        >
+          {CATEGORY_FILTERS.map((option) => (
             <button
               key={option.value}
               type="button"
@@ -339,8 +397,7 @@ export default function Home() {
               <span
                 className={cn(
                   'grid h-14 w-14 place-items-center rounded-full border-2 border-line bg-surface-2 text-2xl',
-                  category === option.value &&
-                    'border-accent-cyan shadow-glow-cyan',
+                  category === option.value && 'border-accent-cyan shadow-glow-cyan',
                 )}
               >
                 {option.icon}
@@ -353,18 +410,7 @@ export default function Home() {
         {isFiltering ? (
           <>
             {resultsHeader}
-            {results.length === 0 ? (
-              <EmptyState
-                icon="🔍"
-                title="No hay productos"
-                description="Prueba otra palabra o quita los filtros."
-                action={
-                  <Button variant="primary" onClick={clearFilters}>
-                    Quitar filtros
-                  </Button>
-                }
-              />
-            ) : (
+            {results.length === 0 ? noResults : (
               <div className="space-y-2.5">
                 {results.map((product) => (
                   <ProductCard
@@ -376,6 +422,7 @@ export default function Home() {
                 ))}
               </div>
             )}
+            {loadMoreControl}
           </>
         ) : (
           <>
@@ -384,9 +431,12 @@ export default function Home() {
                 <Link to={`/product/${featured.id}`} aria-label={`Ver ${featured.name}`}>
                   <ProductImage
                     imageUrl={featured.imageUrl}
+                    thumbnailUrl={featured.thumbnailUrl}
                     name={featured.name}
                     category={featured.category}
                     rarity={featured.rarity}
+                    priority
+                    sizes="100vw"
                     className="aspect-[16/11] w-full"
                   />
                 </Link>
@@ -405,6 +455,7 @@ export default function Home() {
                     <PriceTag
                       price={featured.price}
                       discountPercent={featured.discountPercent}
+                      className="rounded-md bg-base/70 px-1.5 py-0.5"
                     />
                     <Button size="sm" variant="primary" onClick={() => handleAdd(featured)}>
                       Agregar
@@ -415,7 +466,6 @@ export default function Home() {
             ) : null}
 
             {flashBanner}
-
             {comboSection}
 
             {sections.map((section) => (
@@ -438,6 +488,19 @@ export default function Home() {
                 </div>
               </section>
             ))}
+
+            {resultsHeader}
+            <div className="space-y-2.5">
+              {results.map((product) => (
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                  variant="list"
+                  onAdd={handleAdd}
+                />
+              ))}
+            </div>
+            {loadMoreControl}
           </>
         )}
       </div>
@@ -452,29 +515,22 @@ export default function Home() {
         {isFiltering ? (
           <>
             {resultsHeader}
-            {results.length === 0 ? (
-              <EmptyState
-                icon="🔍"
-                title="No hay productos"
-                description="Prueba otra palabra o quita los filtros."
-                action={
-                  <Button variant="primary" onClick={clearFilters}>
-                    Quitar filtros
-                  </Button>
-                }
-              />
-            ) : (
+            {results.length === 0 ? noResults : (
               <div className="grid grid-cols-2 gap-5 lg:grid-cols-3 2xl:grid-cols-4">
                 {results.map((product) => (
                   <ProductCard key={product.id} product={product} onAdd={handleAdd} />
                 ))}
               </div>
             )}
+            {loadMoreControl}
           </>
         ) : (
           <>
             {featured ? (
-              <section className="grid gap-3 xl:grid-cols-[minmax(0,1fr)_280px]" aria-label="Destacados">
+              <section
+                className="grid gap-3 xl:grid-cols-[minmax(0,1fr)_280px]"
+                aria-label="Destacados"
+              >
                 <div className="relative h-[420px] overflow-hidden rounded-panel border border-line shadow-card">
                   <Link
                     to={`/product/${featured.id}`}
@@ -483,9 +539,12 @@ export default function Home() {
                   >
                     <ProductImage
                       imageUrl={featured.imageUrl}
+                      thumbnailUrl={featured.thumbnailUrl}
                       name={featured.name}
                       category={featured.category}
                       rarity={featured.rarity}
+                      priority
+                      sizes="(min-width: 1024px) 900px, 100vw"
                       className="h-full w-full"
                     />
                   </Link>
@@ -506,6 +565,7 @@ export default function Home() {
                         size="lg"
                         price={featured.price}
                         discountPercent={featured.discountPercent}
+                        className="rounded-md bg-base/70 px-2 py-1"
                       />
                       <Button variant="primary" onClick={() => handleAdd(featured)}>
                         Agregar al carrito
@@ -528,12 +588,13 @@ export default function Home() {
                       aria-pressed={product.id === featured.id}
                       onClick={() => setHeroId(product.id)}
                       className={cn(
-                        'focus-ring grid flex-1 grid-cols-[72px_1fr] items-center gap-2.5 rounded-card border border-line bg-surface p-1.5 text-left hover:bg-surface-2',
+                        'focus-ring grid flex-1 grid-cols-[72px_1fr] items-center gap-2.5 rounded-card border border-line bg-surface p-1.5 text-left text-content hover:bg-surface-2',
                         product.id === featured.id && 'border-accent-cyan shadow-glow-cyan',
                       )}
                     >
                       <ProductImage
                         imageUrl={product.imageUrl}
+                        thumbnailUrl={product.thumbnailUrl}
                         name={product.name}
                         category={product.category}
                         rarity={product.rarity}
@@ -548,6 +609,7 @@ export default function Home() {
                           size="sm"
                           price={product.price}
                           discountPercent={product.discountPercent}
+                          className="rounded-md bg-base/70 px-1.5 py-0.5"
                         />
                       </span>
                     </button>
@@ -557,7 +619,6 @@ export default function Home() {
             ) : null}
 
             {flashBanner}
-
             {comboSection}
 
             {sections.map((section) => (
@@ -569,6 +630,14 @@ export default function Home() {
                 showArrows
               />
             ))}
+
+            {resultsHeader}
+            <div className="grid grid-cols-2 gap-5 lg:grid-cols-3 2xl:grid-cols-4">
+              {results.map((product) => (
+                <ProductCard key={product.id} product={product} onAdd={handleAdd} />
+              ))}
+            </div>
+            {loadMoreControl}
           </>
         )}
       </div>

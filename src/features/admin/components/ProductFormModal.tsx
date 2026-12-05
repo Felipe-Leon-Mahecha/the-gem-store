@@ -113,7 +113,7 @@ export function ProductFormModal({ product, onClose, onSubmit }: ProductFormModa
             value={values.name}
             error={errors.name}
             onChange={(event) => setField('name', event.target.value)}
-            placeholder="Ej. Trail Aurora"
+            placeholder="Ej. Banner Aurora"
           />
           <Input
             label="Precio (USD)"

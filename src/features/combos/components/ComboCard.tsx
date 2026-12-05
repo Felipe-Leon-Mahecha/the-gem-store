@@ -32,9 +32,11 @@ export function ComboCard({ combo, products, onAdd, className }: ComboCardProps)
             <ProductImage
               key={product.id}
               imageUrl={product.imageUrl}
+              thumbnailUrl={product.thumbnailUrl}
               name={product.name}
               category={product.category}
               rarity={product.rarity}
+              imgClassName="object-contain"
               className="h-14 w-14 rounded-lg border-2 border-surface"
             />
           ))}

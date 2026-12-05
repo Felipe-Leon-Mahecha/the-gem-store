@@ -58,7 +58,7 @@ export function ProductCard({
     return (
       <article
         className={cn(
-          'group relative overflow-hidden rounded-card border border-b-[5px] bg-surface transition hover:-translate-y-0.5',
+          'group relative overflow-hidden rounded-card border border-b-[5px] bg-surface text-content transition hover:-translate-y-0.5',
           RARITY_BORDER[product.rarity],
           className,
         )}
@@ -70,6 +70,7 @@ export function ProductCard({
         >
           <ProductImage
             imageUrl={product.imageUrl}
+            thumbnailUrl={product.thumbnailUrl}
             name={product.name}
             category={product.category}
             rarity={product.rarity}
@@ -92,7 +93,11 @@ export function ProductCard({
             {product.stock > 0 && product.stock <= 5 ? ` · quedan ${product.stock}` : ''}
           </p>
           <div className="pointer-events-auto mt-2 flex items-end justify-between gap-2">
-            <PriceTag price={product.price} discountPercent={product.discountPercent} />
+            <PriceTag
+              price={product.price}
+              discountPercent={product.discountPercent}
+              className="rounded-md bg-base/70 px-1.5 py-0.5"
+            />
             {addButton}
           </div>
         </div>
@@ -104,7 +109,7 @@ export function ProductCard({
     return (
       <article
         className={cn(
-          'grid grid-cols-[104px_1fr] overflow-hidden rounded-card border border-b-[4px] bg-surface',
+          'grid grid-cols-[104px_1fr] overflow-hidden rounded-card border border-b-[4px] bg-surface text-content',
           RARITY_BORDER[product.rarity],
           className,
         )}
@@ -116,6 +121,7 @@ export function ProductCard({
         >
           <ProductImage
             imageUrl={product.imageUrl}
+            thumbnailUrl={product.thumbnailUrl}
             name={product.name}
             category={product.category}
             rarity={product.rarity}
@@ -134,6 +140,7 @@ export function ProductCard({
               size="sm"
               price={product.price}
               discountPercent={product.discountPercent}
+              className="rounded-md bg-base/70 px-1.5 py-0.5"
             />
             {addButton}
           </div>
@@ -145,7 +152,7 @@ export function ProductCard({
   return (
     <article
       className={cn(
-        'w-[78%] shrink-0 snap-start overflow-hidden rounded-card border border-b-[4px] bg-surface',
+        'w-[78%] shrink-0 snap-start overflow-hidden rounded-card border border-b-[4px] bg-surface text-content',
         RARITY_BORDER[product.rarity],
         className,
       )}
@@ -157,6 +164,7 @@ export function ProductCard({
       >
         <ProductImage
           imageUrl={product.imageUrl}
+          thumbnailUrl={product.thumbnailUrl}
           name={product.name}
           category={product.category}
           rarity={product.rarity}
@@ -175,6 +183,7 @@ export function ProductCard({
             size="sm"
             price={product.price}
             discountPercent={product.discountPercent}
+            className="rounded-md bg-base/70 px-1.5 py-0.5"
           />
           {addButton}
         </div>

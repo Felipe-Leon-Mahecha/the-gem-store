@@ -12,7 +12,7 @@ export interface HeaderSearchProps {
 export function HeaderSearch({
   className,
   autoFocus = false,
-  placeholder = 'Buscar trails, banners, pases…',
+  placeholder = 'Buscar banners y pases…',
 }: HeaderSearchProps) {
   const [searchParams] = useSearchParams()
   const navigate = useNavigate()

@@ -86,6 +86,7 @@ export default function ProductDetail() {
           name={product.name}
           category={product.category}
           rarity={product.rarity}
+          priority
           className="aspect-[16/11] w-full rounded-panel border border-line"
         />
 

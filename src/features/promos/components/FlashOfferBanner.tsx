@@ -21,9 +21,11 @@ export function FlashOfferBanner({ offer, product, onAdd }: FlashOfferBannerProp
       <div className="grid gap-3 sm:grid-cols-[88px_minmax(0,1fr)_auto] sm:items-center">
         <ProductImage
           imageUrl={product.imageUrl}
+          thumbnailUrl={product.thumbnailUrl}
           name={product.name}
           category={product.category}
           rarity={product.rarity}
+          imgClassName="object-contain"
           className="h-20 w-20 rounded-xl sm:h-[88px] sm:w-[88px]"
         />
 

@@ -28,7 +28,12 @@ export function PriceTag({
 
   return (
     <span className={cn('inline-flex items-baseline gap-2', className)}>
-      <span className={cn('font-display font-extrabold text-accent-lime', SIZES[size])}>
+      <span
+        className={cn(
+          'font-display font-extrabold text-accent-lime drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]',
+          SIZES[size],
+        )}
+      >
         {formatPrice(finalPrice)}
       </span>
       {hasDiscount ? (

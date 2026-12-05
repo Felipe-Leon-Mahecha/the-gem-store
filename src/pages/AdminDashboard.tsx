@@ -205,9 +205,11 @@ export default function AdminDashboard() {
                     </span>
                     <ProductImage
                       imageUrl={product?.imageUrl}
+                      thumbnailUrl={product?.thumbnailUrl}
                       name={product?.name ?? stats.name}
                       category={product?.category ?? 'banner'}
                       rarity={product?.rarity ?? 'BASICO'}
+                      imgClassName="object-contain"
                       className="h-10 w-10 shrink-0 rounded-md"
                     />
                     <div className="min-w-0 flex-1">

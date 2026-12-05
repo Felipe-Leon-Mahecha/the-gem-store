@@ -169,9 +169,11 @@ export default function Checkout() {
           <li key={item.id} className="flex items-center gap-3">
             <ProductImage
               imageUrl={item.imageUrl}
+              thumbnailUrl={item.thumbnailUrl}
               name={item.name}
               category={item.category}
               rarity={item.rarity}
+              imgClassName="object-contain"
               className="h-12 w-12 shrink-0 rounded-lg"
             />
             <div className="min-w-0 flex-1">

@@ -18,9 +18,11 @@ export function CartLineItem({ item }: CartLineItemProps) {
     <div className="grid grid-cols-[64px_1fr] gap-3 border-b border-line py-3 last:border-b-0">
       <ProductImage
         imageUrl={item.imageUrl}
+        thumbnailUrl={item.thumbnailUrl}
         name={item.name}
         category={item.category}
         rarity={item.rarity}
+        imgClassName="object-contain"
         className="h-16 w-16 rounded-xl"
       />
       <div className="min-w-0">

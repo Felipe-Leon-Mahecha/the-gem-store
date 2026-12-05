@@ -32,6 +32,18 @@ export function CustomerDesktopLayout() {
               Tienda
             </NavLink>
             <NavLink
+              to="/premium"
+              className={({ isActive }) =>
+                cn(
+                  NAV_LINK,
+                  'text-accent-pink',
+                  isActive && 'bg-accent-pink text-[#1a0612] hover:bg-accent-pink hover:text-[#1a0612]',
+                )
+              }
+            >
+              Premium
+            </NavLink>
+            <NavLink
               to="/elite"
               className={({ isActive }) =>
                 cn(NAV_LINK, isActive && 'bg-accent-purple text-[#15062a] hover:bg-accent-purple hover:text-[#15062a]')

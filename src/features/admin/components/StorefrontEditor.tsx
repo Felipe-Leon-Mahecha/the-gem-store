@@ -285,9 +285,11 @@ export function StorefrontEditor({ initialConfig, products }: StorefrontEditorPr
                           >
                             <ProductImage
                               imageUrl={product?.imageUrl}
+                              thumbnailUrl={product?.thumbnailUrl}
                               name={product?.name ?? productId}
                               category={product?.category ?? 'banner'}
                               rarity={product?.rarity ?? 'BASICO'}
+                              imgClassName="object-contain"
                               className="h-10 w-10 shrink-0 rounded-md"
                             />
                             <span className="min-w-0 flex-1 truncate text-sm font-bold text-white">

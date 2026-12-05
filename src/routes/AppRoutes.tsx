@@ -14,6 +14,7 @@ import Login from '../pages/Login'
 import NotFound from '../pages/NotFound'
 import OrderDetail from '../pages/OrderDetail'
 import Orders from '../pages/Orders'
+import Premium from '../pages/Premium'
 import ProductDetail from '../pages/ProductDetail'
 import Profile from '../pages/Profile'
 import Register from '../pages/Register'
@@ -28,6 +29,7 @@ export function AppRoutes() {
         <Route path="product/:id" element={<ProductDetail />} />
         <Route path="cart" element={<Cart />} />
         <Route path="elite" element={<Elite />} />
+        <Route path="premium" element={<Premium />} />
 
         {/* Rutas que exigen sesión */}
         <Route element={<ProtectedRoute />}>
