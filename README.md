@@ -226,7 +226,7 @@ Suposiciones documentadas:
 npm run test
 ```
 
-**15 archivos / 86 tests** deterministas (latencia mock en 0, sin llamadas reales):
+**15 archivos / 87 tests** deterministas (latencia mock en 0, sin llamadas reales):
 
 - Reducer del carrito y hooks `useCart` / `useAuth`.
 - Guardias `ProtectedRoute` y `AdminRoute`.
