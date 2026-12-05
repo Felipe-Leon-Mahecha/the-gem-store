@@ -10,7 +10,7 @@ THE GEM es un videojuego de **Color Fly Studio** desarrollado en **Godot 4.7**. 
 
 En el juego existen monedas, rubíes/gemas y llaves Elite. **Esta tienda web no vende ninguna de esas monedas**: es un prototipo académico (Soy Henry) de la tienda de cosméticos con dinero real simulado. Por eso:
 
-- Vende **cosméticos y packs** (banners, trails, pases y cofres).
+- Vende **el arte real disponible del juego**: banners (normales, VIP y Temporada Leyendas) y pases (Ruby Pass free/VIP). No hay arte de trails, cofres, marcos, skins ni emotes en el repositorio del juego, así que no se inventan.
 - Los **cristales son puntos de fidelidad** creados para este prototipo: se ganan comprando (10 por cada 1.00) y **no se compran ni se gastan**.
 - El **pago es simulado**: no se cobra nada.
 - No hay precios en monedas/gemas del juego ni `priceGems` en los tipos. El total se maneja en una única moneda real simulada.
@@ -56,6 +56,7 @@ La tienda abre directo en `/`. No hay pantalla de bienvenida ni estados demo: ca
 /                       Tienda (portada, carruseles, filtros y búsqueda)
 /product/:id            Detalle de producto
 /cart                   Carrito (en móvil; en escritorio también hay drawer)
+/premium                Colección Premium (VIP y exclusivos)
 /elite                  Club Elite: niveles según cristales
 /checkout               Checkout (requiere sesión)
 /orders                 Historial de órdenes (requiere sesión)
@@ -83,7 +84,9 @@ Al pedir una ruta protegida sin sesión se guarda el destino y se vuelve a él t
 ### Cliente
 
 - Portada configurable desde el panel: título de temporada, producto destacado, secciones/carruseles y promociones.
-- Filtro por categoría sin recarga, búsqueda con debounce de 300 ms sincronizada con `?q=`, rareza en escritorio, orden por precio/descuento, skeletons, estado vacío y error con **Reintentar**.
+- Catálogo **paginado por cursor** en lotes de 12 con “Cargar más”, spinner y fin de lista. Filtros y búsqueda se resuelven en el servicio (mapeable a Firestore `limit()`/`startAfter()`).
+- Filtro por categoría sin recarga, búsqueda con debounce de 300 ms sincronizada con `?q=`, rareza, orden por precio/descuento, skeletons, estado vacío y error con **Reintentar**.
+- **Premium** (`/premium`): apartado con los banners VIP y las ediciones exclusivas, también paginado.
 - Detalle de producto, carrito con cantidades (bajar de 1 elimina), checkout validado y orden `pending`.
 - Checkout: nombre y email, tarjeta ficticia con **Luhn**, vencimiento `MM/AA`, CVC, errores por campo, botón deshabilitado y confirmación con número de orden.
 - Al confirmar: se crea la orden, se limpia el carrito y se suman cristales (10 por cada 1.00, redondeo hacia abajo).
@@ -94,7 +97,7 @@ Al pedir una ruta protegida sin sesión se guarda el destino y se vuelve a él t
 ### Admin
 
 - Dashboard: ventas, órdenes por estado, cristales otorgados, más vendidos y últimas órdenes.
-- CRUD de productos: búsqueda, filtros, formulario validado, imagen con preview, ocultar/mostrar y reordenar.
+- CRUD de productos paginado: búsqueda, filtros, formulario validado, imagen con preview, ocultar/mostrar y reordenar sobre el catálogo completo.
 - Editor de portada: secciones CRUD/reordenables, productos por sección, `visibleCount`, destacado y toggle de promos. Botón de descartar cambios y aviso de cambios sin guardar.
 - Órdenes: filtro por estado, detalle y cambio de estado con toast.
 
@@ -114,6 +117,43 @@ export const CURRENCY = 'USD' as const
 ```
 
 Cámbiala a `'COP'` (o `'MXN'`, `'EUR'`) para que `formatPrice` use el locale correspondiente con `Intl.NumberFormat`. No hay precios en gemas del juego.
+
+## Catálogo, arte y precios demo
+
+El catálogo son **59 productos reales** (57 banners + 2 Ruby Pass) tomados del proyecto Godot de THE GEM. El inventario completo está en [`docs/ASSETS_INVENTORY.md`](docs/ASSETS_INVENTORY.md).
+
+- **Fuente de solo lectura:** `C:\Users\PCSAMA\Documents\PROYECTOS\Proyectos grandes\THE-GEM-Godot\`. No se modificó ningún archivo del juego ni se copiaron audio, fuentes o scripts.
+- **Categorías web:** `banner` y `pass`, definidas en `src/features/products/categories.ts`. No hay arte de skins, trails, cofres, marcos, emotes ni potenciadores, así que quedan fuera.
+- **Rarezas:** se usan `BASICO`, `ESPECIAL`, `EPICA`, `DEMON`, `VIP`, `LEGENDARIO` y `EXCLUSIVO`. El catálogo original del juego no tiene las dos últimas: se asignaron a Temporada Leyendas y al Ruby Pass VIP como supuesto comercial documentado.
+- **Precios demo (USD simulados)** en `src/mocks/seed/pricing.ts`, no moneda del juego:
+
+  | Rareza | Precio base |
+  | --- | ---: |
+  | BASICO | 1.99 |
+  | ESPECIAL | 2.99 |
+  | EPICA | 4.99 |
+  | DEMON | 5.99 |
+  | VIP | 6.99 |
+  | LEGENDARIO | 8.99 |
+  | EXCLUSIVO | 12.99 |
+
+  Los pases multiplican el precio base por 1.3. Solo 5 productos tienen descuento demo. El stock es 999 por defecto y 50 en exclusivos.
+- **Imágenes:** se convierten a WebP con `sharp` (solo `devDependency`) en dos anchos: `<id>.webp` (1280 px) y `<id>-card.webp` (640 px, expuesto como `thumbnailUrl`). Ruta: `public/images/products/<categoria>/`. El total se mantiene bajo 15 MB.
+
+### Regenerar las imágenes
+
+```bash
+npm install
+node scripts/import-assets.mjs
+```
+
+El script usa por defecto la ruta del proyecto Godot indicada arriba. Para otra máquina:
+
+```bash
+THE_GEM_ROOT="D:/ruta/al/juego" node scripts/import-assets.mjs
+```
+
+No se importan los GIF gigantes (suman ~72 MB): se usa su PNG estático equivalente. El manifiesto exacto de origen por producto está en `scripts/import-assets.mjs`.
 
 ## Arquitectura
 
@@ -157,12 +197,12 @@ Los diseños de referencia están en `docs/design-previews/` (solo lectura, no s
 - [`docs/design-previews/the-gem-shop_PC.html`](docs/design-previews/the-gem-shop_PC.html) — escritorio.
 - [`docs/design-previews/the-gem-shop_CELULAR.html`](docs/design-previews/the-gem-shop_CELULAR.html) — móvil.
 
-Las imágenes usadas por la app se copiaron a `public/images/`.
+El arte del catálogo se convirtió desde el proyecto Godot a WebP en `public/images/products/`; el ícono de la app se conserva en `public/images/icon.png`.
 
 Suposiciones documentadas:
 
 - El nombre del estudio (**Color Fly Studio**) proviene del brief del proyecto; los documentos del juego consultados no lo mencionan.
-- Se eliminaron los 2 packs de **gemas del juego** del diseño original: la tienda no vende moneda del juego. Se reemplazaron por **Trail Rubí Carmesí** y **Cofre de Leyendas** para no dejar huecos en el catálogo.
+- Se eliminaron los 2 packs de **gemas del juego** del diseño original: la tienda no vende moneda del juego.
 - Los cristales son solo fidelidad; no hay `priceGems` ni “precio pendiente”.
 - Los combos se agregan al carrito como **un único ítem** con el precio cerrado del pack, para que el total coincida con la tarjeta.
 
@@ -186,7 +226,7 @@ Suposiciones documentadas:
 npm run test
 ```
 
-**14 archivos / 70 tests** deterministas (latencia mock en 0, sin llamadas reales):
+**15 archivos / 86 tests** deterministas (latencia mock en 0, sin llamadas reales):
 
 - Reducer del carrito y hooks `useCart` / `useAuth`.
 - Guardias `ProtectedRoute` y `AdminRoute`.
@@ -194,6 +234,7 @@ npm run test
 - Integración de compra completa del cliente (login → carrito → checkout → orden pendiente → cristales → carrito vacío).
 - Integración admin (cambio de estado de una orden).
 - Niveles Elite, regalo diario, combos y cuenta regresiva.
+- Integridad del catálogo (ids, categorías, rarezas, imágenes, precios, stock y descuentos), paginación por cursor, filtros/búsqueda/orden y precio con descuento.
 - Smoke test de la app.
 
 ## Variables de entorno
