@@ -9,6 +9,6 @@ describe('Home (smoke)', () => {
     expect(
       await screen.findByRole('heading', { name: 'Perla de Leyendas', level: 1 }),
     ).toBeInTheDocument()
-    expect(screen.getByText('Temporada Leyendas')).toBeInTheDocument()
+    expect(screen.getAllByText('Temporada Leyendas').length).toBeGreaterThan(0)
   })
 })

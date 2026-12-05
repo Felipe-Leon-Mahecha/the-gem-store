@@ -18,10 +18,10 @@ export const adminUser: UserProfile = {
 
 export const sampleProduct: Product = {
   id: 'product-test',
-  name: 'Trail de Prueba',
+  name: 'Banner de Prueba',
   description: 'Producto de prueba para los tests.',
   price: 10,
-  category: 'trail',
+  category: 'banner',
   rarity: 'EPICA',
   imageUrl: '',
   stock: 5,

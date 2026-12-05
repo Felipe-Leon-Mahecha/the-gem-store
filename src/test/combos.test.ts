@@ -55,7 +55,7 @@ describe('utilidades de combos', () => {
       id: 'combo-c1',
       name: 'Combo de prueba',
       price: 8,
-      category: 'chest',
+      category: 'banner',
       rarity: 'LEGENDARIO',
       stock: 4,
       imageUrl: products[0].imageUrl,

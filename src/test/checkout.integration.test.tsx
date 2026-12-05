@@ -23,7 +23,7 @@ describe('flujo de compra del cliente', () => {
     await screen.findByRole('heading', { name: 'Perla de Leyendas', level: 1 })
     expect(screen.getByTitle('Cristales')).toHaveTextContent('250')
 
-    // Agrega el primer producto de un carrusel (Perla de Leyendas, $8.49).
+    // Agrega el primer producto de un carrusel (Perla de Leyendas, $7.64 con 15% off).
     const addButtons = await screen.findAllByRole('button', { name: /al carrito$/ })
     await user.click(addButtons[0])
 
@@ -44,8 +44,8 @@ describe('flujo de compra del cliente', () => {
     ).toBeInTheDocument()
     expect(screen.getByText('#1048')).toBeInTheDocument()
 
-    // 250 cristales previos + 84 de la compra ($8.49).
-    expect(screen.getByTitle('Cristales')).toHaveTextContent('334')
+    // 250 cristales previos + 76 de la compra ($7.64).
+    expect(screen.getByTitle('Cristales')).toHaveTextContent('326')
 
     await user.click(screen.getByRole('link', { name: 'Ver mi orden' }))
     expect(
