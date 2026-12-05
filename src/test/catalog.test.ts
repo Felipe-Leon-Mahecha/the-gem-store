@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { mockProductService, resetMockDb, setMockLatency } from '../mocks'
-import { seedProducts } from '../mocks/seed'
+import { seedCombos, seedProducts, seedStorefront } from '../mocks/seed'
 import { demoPrice } from '../mocks/seed/pricing'
 import { getFinalPrice, RARITIES } from '../shared/utils/product'
 
@@ -60,6 +60,23 @@ describe('integridad del seed del catálogo', () => {
     for (const product of discounted) {
       expect(product.discountPercent).toBeGreaterThan(0)
       expect(product.discountPercent).toBeLessThan(100)
+    }
+  })
+
+  it('la portada y los combos solo referencian productos existentes', () => {
+    const ids = new Set(seedProducts.map((product) => product.id))
+
+    expect(ids.has(seedStorefront.featuredProductId)).toBe(true)
+    for (const section of seedStorefront.sections) {
+      for (const productId of section.productIds) {
+        expect(ids.has(productId)).toBe(true)
+      }
+    }
+    for (const combo of seedCombos) {
+      expect(combo.productIds.length).toBeGreaterThanOrEqual(2)
+      for (const productId of combo.productIds) {
+        expect(ids.has(productId)).toBe(true)
+      }
     }
   })
 })
