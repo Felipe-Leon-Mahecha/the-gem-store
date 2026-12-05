@@ -4,15 +4,16 @@ Tienda web (SPA) de cosméticos de **THE GEM** con dos roles: **customer** y **a
 
 > Estado: interfaz completa (cliente + admin) funcionando con la capa mock. Falta conectar Firebase Auth, Firestore, S3 y una pasarela de pago real.
 
-## Contexto del juego
+## Contexto: THE GEM
 
-THE GEM es un videojuego desarrollado en **Godot 4.7** con física radial, donde el jugador colecciona cosméticos: **banners, marcos, trails, skins y emotes**, además de cofres, potenciadores, un **Ruby Pass**, temporadas (**Leyendas**, **Raíces**, **Oceánica**), misiones, regalo diario y llaves Elite.
+THE GEM es un videojuego de **Color Fly Studio** desarrollado en **Godot 4.7**. Su gameplay se basa en física radial y el jugador desbloquea cosméticos: **banners, marcos, trails, skins y emotes**, además de cofres, potenciadores, temporadas (**Leyendas**, **Raíces**, **Oceánica**), misiones, regalo diario y llaves Elite.
 
-Esta tienda representa la parte **web de compra con dinero real** de ese ecosistema:
+En el juego existen monedas, rubíes/gemas y llaves Elite. **Esta tienda web no vende ninguna de esas monedas**: es un prototipo académico (Soy Henry) de la tienda de cosméticos con dinero real simulado. Por eso:
 
 - Vende **cosméticos y packs** (banners, trails, pases y cofres).
-- Los **cristales son fidelidad**, no moneda del juego: se ganan comprando y no se pueden comprar ni gastar.
-- No hay precios en monedas/gemas del juego. El total se cobra en una única moneda real simulada.
+- Los **cristales son puntos de fidelidad** creados para este prototipo: se ganan comprando (10 por cada 1.00) y **no se compran ni se gastan**.
+- El **pago es simulado**: no se cobra nada.
+- No hay precios en monedas/gemas del juego ni `priceGems` en los tipos. El total se maneja en una única moneda real simulada.
 
 ## Stack
 
@@ -160,6 +161,7 @@ Las imágenes usadas por la app se copiaron a `public/images/`.
 
 Suposiciones documentadas:
 
+- El nombre del estudio (**Color Fly Studio**) proviene del brief del proyecto; los documentos del juego consultados no lo mencionan.
 - Se eliminaron los 2 packs de **gemas del juego** del diseño original: la tienda no vende moneda del juego. Se reemplazaron por **Trail Rubí Carmesí** y **Cofre de Leyendas** para no dejar huecos en el catálogo.
 - Los cristales son solo fidelidad; no hay `priceGems` ni “precio pendiente”.
 - Los combos se agregan al carrito como **un único ítem** con el precio cerrado del pack, para que el total coincida con la tarjeta.
