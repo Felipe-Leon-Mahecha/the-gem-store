@@ -4,6 +4,7 @@ import { useProducts } from '../features/products/hooks/useProducts'
 import { useStorefront } from '../features/products/hooks/useStorefront'
 import { Button } from '../shared/components/Button'
 import { ErrorMessage } from '../shared/components/ErrorMessage'
+import { Icon } from '../shared/components/Icon'
 import { LinkButton } from '../shared/components/LinkButton'
 import { Skeleton } from '../shared/components/Skeleton'
 
@@ -52,7 +53,7 @@ export default function AdminStorefront() {
         <StorefrontEditor key={version} initialConfig={config} products={products} />
       ) : (
         <div className="rounded-xl border border-dashed border-admin-line bg-admin-1 px-6 py-10 text-center">
-          <p className="text-3xl" aria-hidden="true">🏠</p>
+          <Icon name="home" className="mx-auto h-8 w-8 text-admin-accent" />
           <p className="mt-2 font-bold text-white">No hay configuración de portada</p>
           <p className="mt-1 text-sm text-admin-text/60">
             Vuelve a cargar para regenerar los datos mock.

@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom'
 import { EmptyState } from '../../../shared/components/EmptyState'
 import { Button } from '../../../shared/components/Button'
+import { Icon } from '../../../shared/components/Icon'
 import { Sheet } from '../../../shared/components/Sheet'
 import { useCart } from '../hooks/useCart'
 import { CartLineItem } from './CartLineItem'
@@ -25,7 +26,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
     >
       {items.length === 0 ? (
         <EmptyState
-          icon="🛒"
+          icon={<Icon name="cart" className="h-10 w-10" />}
           title="Tu carrito está vacío"
           description="Agrega algo desde la tienda para empezar."
           action={

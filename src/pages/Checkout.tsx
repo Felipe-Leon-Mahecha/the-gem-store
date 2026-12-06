@@ -8,6 +8,7 @@ import { useToast } from '../shared/hooks/useToast'
 import { useIsDesktop } from '../shared/hooks/useMediaQuery'
 import { Button } from '../shared/components/Button'
 import { EmptyState } from '../shared/components/EmptyState'
+import { Icon } from '../shared/components/Icon'
 import { Input } from '../shared/components/Input'
 import { LinkButton } from '../shared/components/LinkButton'
 import { PriceTag } from '../shared/components/PriceTag'
@@ -106,7 +107,7 @@ export default function Checkout() {
     return (
       <div className="mx-auto max-w-2xl py-6">
         <div className="rounded-panel border border-accent-lime/40 bg-gradient-to-br from-[#182a12] to-surface p-6 text-center sm:p-10">
-          <span aria-hidden="true" className="text-5xl">✨</span>
+          <Icon name="sparkle" className="mx-auto block h-12 w-12 text-accent-lime" />
           <h1 className="mt-3 text-3xl font-extrabold">¡Compra confirmada!</h1>
           <p className="mt-2 text-content-muted">
             Tu orden <b className="text-content">{confirmation.id}</b> quedó registrada con estado
@@ -146,7 +147,7 @@ export default function Checkout() {
       <div className="mx-auto max-w-2xl py-6">
         <h1 className="mb-4 text-2xl font-extrabold">Checkout</h1>
         <EmptyState
-          icon="🧾"
+          icon={<Icon name="receipt" className="h-10 w-10" />}
           title="No hay nada que pagar"
           description="Agrega productos al carrito antes de continuar con el checkout."
           action={

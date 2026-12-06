@@ -5,6 +5,7 @@ import { useOrders } from '../features/orders/hooks/useOrders'
 import { LinkButton } from '../shared/components/LinkButton'
 import { EmptyState } from '../shared/components/EmptyState'
 import { ErrorMessage } from '../shared/components/ErrorMessage'
+import { Icon } from '../shared/components/Icon'
 import { Skeleton } from '../shared/components/Skeleton'
 import { StatusBadge } from '../shared/components/StatusBadge'
 import { formatPrice } from '../shared/utils/currency'
@@ -36,7 +37,11 @@ function OrderRow({ order }: { order: Order }) {
             {formatPrice(order.total)}
           </p>
           <p className="text-xs text-content-muted">
-            {itemCount} {itemCount === 1 ? 'artículo' : 'artículos'} · +{order.crystalsEarned} ✦
+            {itemCount} {itemCount === 1 ? 'artículo' : 'artículos'} · +{order.crystalsEarned}{' '}
+            <Icon
+              name="gem"
+              className="inline-block h-3 w-3 align-[-1px] text-accent-gold"
+            />
           </p>
         </div>
       </div>
@@ -71,7 +76,7 @@ export default function Orders() {
         />
       ) : orders.length === 0 ? (
         <EmptyState
-          icon="🧾"
+          icon={<Icon name="receipt" className="h-10 w-10" />}
           title="Todavía no tienes órdenes"
           description="Cuando compres algo, aparecerá aquí con su estado y cristales."
           action={

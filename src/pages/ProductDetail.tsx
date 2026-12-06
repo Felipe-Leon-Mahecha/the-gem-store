@@ -10,6 +10,7 @@ import { Button } from '../shared/components/Button'
 import { LinkButton } from '../shared/components/LinkButton'
 import { EmptyState } from '../shared/components/EmptyState'
 import { ErrorMessage } from '../shared/components/ErrorMessage'
+import { Icon } from '../shared/components/Icon'
 import { PriceTag } from '../shared/components/PriceTag'
 import { ProductImage } from '../shared/components/ProductImage'
 import { RarityBadge } from '../shared/components/RarityBadge'
@@ -57,7 +58,7 @@ export default function ProductDetail() {
   if (!product) {
     return (
       <EmptyState
-        icon="🔎"
+        icon={<Icon name="search" className="h-10 w-10" />}
         title="Producto no encontrado"
         description="Puede que ya no esté disponible en la tienda."
         action={

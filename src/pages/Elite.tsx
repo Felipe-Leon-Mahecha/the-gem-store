@@ -6,6 +6,7 @@ import {
   getEliteProgress,
 } from '../features/elite/utils/levels'
 import { LinkButton } from '../shared/components/LinkButton'
+import { Icon } from '../shared/components/Icon'
 import { PageLoader } from '../shared/components/PageLoader'
 import { cn } from '../shared/utils/cn'
 
@@ -39,7 +40,7 @@ export default function Elite() {
                 aria-hidden="true"
                 className="grid h-14 w-14 place-items-center rounded-full border border-line bg-surface-2 text-2xl"
               >
-                {progress.level.icon}
+                <Icon name={progress.level.icon} className="h-7 w-7" />
               </span>
               <div className="min-w-0 flex-1">
                 <p className="text-xs font-bold uppercase tracking-widest text-content-muted">
@@ -134,7 +135,7 @@ export default function Elite() {
                     aria-hidden="true"
                     className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-line bg-base/60 text-2xl"
                   >
-                    {level.icon}
+                    <Icon name={level.icon} className="h-6 w-6" />
                   </span>
                   <div className="min-w-0">
                     <p className={cn('font-display text-lg font-extrabold', level.textClass)}>
@@ -155,7 +156,10 @@ export default function Elite() {
                 <ul className="mt-3 space-y-1 text-sm text-content-muted">
                   {level.perks.map((perk) => (
                     <li key={perk} className="flex items-start gap-2">
-                      <span aria-hidden="true" className="text-accent-lime">✦</span>
+                      <Icon
+                        name="sparkle"
+                        className="mt-0.5 h-3.5 w-3.5 text-accent-lime"
+                      />
                       {perk}
                     </li>
                   ))}

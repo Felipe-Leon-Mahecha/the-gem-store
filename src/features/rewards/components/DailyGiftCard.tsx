@@ -1,6 +1,7 @@
 import { useAuth } from '../../auth/hooks/useAuth'
 import { useToast } from '../../../shared/hooks/useToast'
 import { Button } from '../../../shared/components/Button'
+import { Icon } from '../../../shared/components/Icon'
 import { formatDate } from '../../../shared/utils/date'
 import { getErrorMessage } from '../../../shared/utils/errors'
 import { DAILY_GIFT_CRYSTALS } from '../utils/dailyGift'
@@ -35,9 +36,9 @@ export function DailyGiftCard() {
       <div className="flex flex-wrap items-center gap-3">
         <span
           aria-hidden="true"
-          className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-line bg-base/60 text-2xl"
+          className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-line bg-base/60 text-accent-purple"
         >
-          🎁
+          <Icon name="gift" className="h-6 w-6" />
         </span>
         <div className="min-w-0 flex-1">
           <p className="font-display text-[11px] font-extrabold uppercase tracking-widest text-accent-purple">

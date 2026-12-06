@@ -5,6 +5,7 @@ import { useToast } from '../shared/hooks/useToast'
 import { Button } from '../shared/components/Button'
 import { EmptyState } from '../shared/components/EmptyState'
 import { ErrorMessage } from '../shared/components/ErrorMessage'
+import { Icon } from '../shared/components/Icon'
 import { ProductCard } from '../shared/components/ProductCard'
 import { SkeletonCard } from '../shared/components/Skeleton'
 
@@ -61,7 +62,7 @@ export default function Premium() {
         </div>
       ) : products.length === 0 ? (
         <EmptyState
-          icon="💎"
+          icon={<Icon name="gem" className="h-10 w-10" />}
           title="Sin productos premium"
           description="Todavía no hay artículos VIP o exclusivos disponibles."
           action={

@@ -4,6 +4,7 @@ import { useOrder } from '../features/orders/hooks/useOrder'
 import { LinkButton } from '../shared/components/LinkButton'
 import { EmptyState } from '../shared/components/EmptyState'
 import { ErrorMessage } from '../shared/components/ErrorMessage'
+import { Icon } from '../shared/components/Icon'
 import { Skeleton } from '../shared/components/Skeleton'
 import { StatusBadge } from '../shared/components/StatusBadge'
 import { formatPrice } from '../shared/utils/currency'
@@ -40,7 +41,7 @@ export default function OrderDetail() {
   if (!order || !canView) {
     return (
       <EmptyState
-        icon="🔎"
+        icon={<Icon name="search" className="h-10 w-10" />}
         title="Orden no encontrada"
         description="No existe o no tienes permiso para verla."
         action={

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useDebounce } from '../shared/hooks/useDebounce'
+import { Icon } from '../shared/components/Icon'
 import { cn } from '../shared/utils/cn'
 
 export interface HeaderSearchProps {
@@ -28,12 +29,10 @@ export function HeaderSearch({
 
   return (
     <div className={cn('relative', className)}>
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm opacity-70"
-      >
-        🔍
-      </span>
+      <Icon
+        name="search"
+        className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 opacity-70"
+      />
       <input
         type="search"
         value={query}

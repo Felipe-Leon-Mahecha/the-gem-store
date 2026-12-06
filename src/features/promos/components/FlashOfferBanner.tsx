@@ -3,6 +3,7 @@ import { useCountdown } from '../../../shared/hooks/useCountdown'
 import { Button } from '../../../shared/components/Button'
 import { PriceTag } from '../../../shared/components/PriceTag'
 import { ProductImage } from '../../../shared/components/ProductImage'
+import { Icon } from '../../../shared/components/Icon'
 
 export interface FlashOfferBannerProps {
   offer: FlashOffer
@@ -30,8 +31,9 @@ export function FlashOfferBanner({ offer, product, onAdd }: FlashOfferBannerProp
         />
 
         <div className="min-w-0">
-          <p className="font-display text-[10px] font-extrabold uppercase tracking-[0.18em] text-accent-red">
-            ⚡ Oferta relámpago
+          <p className="flex items-center gap-1.5 font-display text-[10px] font-extrabold uppercase tracking-[0.18em] text-accent-red">
+            <Icon name="bolt" className="h-3.5 w-3.5" />
+            Oferta relámpago
           </p>
           <h2 className="mt-0.5 truncate text-lg font-extrabold text-content">
             {product.name}

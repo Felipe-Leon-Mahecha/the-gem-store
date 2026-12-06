@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { cn } from '../utils/cn'
+import { Icon } from './Icon'
 
 export interface EmptyStateProps {
   title: string
@@ -12,7 +13,7 @@ export interface EmptyStateProps {
 export function EmptyState({
   title,
   description,
-  icon = '◇',
+  icon = <Icon name="gem" className="h-10 w-10" />,
   action,
   className,
 }: EmptyStateProps) {
@@ -23,9 +24,7 @@ export function EmptyState({
         className,
       )}
     >
-      <span aria-hidden="true" className="text-4xl leading-none text-accent-cyan">
-        {icon}
-      </span>
+      <span className="text-4xl leading-none text-accent-cyan">{icon}</span>
       <p className="text-lg font-bold text-content">{title}</p>
       {description ? (
         <p className="max-w-md text-sm text-content-muted">{description}</p>

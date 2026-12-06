@@ -5,6 +5,7 @@ import { AdminPageHeader } from '../features/admin/components/AdminPageHeader'
 import { useOrders } from '../features/orders/hooks/useOrders'
 import { orderService } from '../services'
 import { ErrorMessage } from '../shared/components/ErrorMessage'
+import { Icon } from '../shared/components/Icon'
 import { LinkButton } from '../shared/components/LinkButton'
 import { Skeleton } from '../shared/components/Skeleton'
 import { ORDER_STATUS_LABELS, StatusBadge } from '../shared/components/StatusBadge'
@@ -95,7 +96,7 @@ export default function AdminOrders() {
         <ErrorMessage title="No pudimos cargar las órdenes" message={error} onRetry={reload} />
       ) : filtered.length === 0 ? (
         <div className="rounded-xl border border-dashed border-admin-line bg-admin-1 px-6 py-10 text-center">
-          <p className="text-3xl" aria-hidden="true">🧾</p>
+          <Icon name="receipt" className="mx-auto h-8 w-8 text-admin-accent" />
           <p className="mt-2 font-bold text-white">Sin órdenes en este estado</p>
           <p className="mt-1 text-sm text-admin-text/60">
             Cambia el filtro para ver otras órdenes.

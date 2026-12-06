@@ -5,6 +5,7 @@ import { CartSummary } from '../features/cart/components/CartSummary'
 import { useIsDesktop } from '../shared/hooks/useMediaQuery'
 import { Button } from '../shared/components/Button'
 import { EmptyState } from '../shared/components/EmptyState'
+import { Icon } from '../shared/components/Icon'
 
 export default function Cart() {
   const { items, itemCount } = useCart()
@@ -16,7 +17,7 @@ export default function Cart() {
       <div className="mx-auto max-w-2xl py-6">
         <h1 className="mb-4 text-2xl font-extrabold">Tu carrito</h1>
         <EmptyState
-          icon="🛒"
+          icon={<Icon name="cart" className="h-10 w-10" />}
           title="Tu carrito está vacío"
           description="Explora la tienda y agrega cosméticos para tu colección."
           action={

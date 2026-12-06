@@ -5,6 +5,7 @@ import { useOrder } from '../features/orders/hooks/useOrder'
 import { orderService } from '../services'
 import { Button } from '../shared/components/Button'
 import { ErrorMessage } from '../shared/components/ErrorMessage'
+import { Icon } from '../shared/components/Icon'
 import { LinkButton } from '../shared/components/LinkButton'
 import { Skeleton } from '../shared/components/Skeleton'
 import { ORDER_STATUS_LABELS, StatusBadge } from '../shared/components/StatusBadge'
@@ -86,7 +87,7 @@ export default function AdminOrderDetail() {
   if (!order) {
     return (
       <div className="rounded-xl border border-dashed border-admin-line bg-admin-1 px-6 py-10 text-center">
-        <p className="text-3xl" aria-hidden="true">🔎</p>
+        <Icon name="search" className="mx-auto h-8 w-8 text-admin-accent" />
         <p className="mt-2 font-bold text-white">Orden no encontrada</p>
         <LinkButton to="/admin/orders" variant="secondary" className="mt-3">
           Volver a órdenes

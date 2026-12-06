@@ -1,5 +1,6 @@
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { useAuth } from '../features/auth/hooks/useAuth'
+import { Icon } from '../shared/components/Icon'
 import { cn } from '../shared/utils/cn'
 import { ADMIN_NAV } from './adminNavigation'
 
@@ -18,26 +19,27 @@ export function AdminMobileLayout() {
         <div className="flex items-center justify-between gap-2 px-4 pb-2 pt-3">
           <Link
             to="/admin"
-            className="focus-ring rounded-lg font-display text-[11px] font-extrabold uppercase tracking-[0.16em] text-admin-accent"
+            className="focus-ring flex items-center gap-1.5 rounded-lg font-display text-[11px] font-extrabold uppercase tracking-[0.16em] text-admin-accent"
           >
-            🛠 THE GEM · Admin
+            <Icon name="wrench" className="h-3.5 w-3.5" />
+            THE GEM · Admin
           </Link>
           <div className="flex items-center gap-2">
             <Link
               to="/"
               aria-label="Ver tienda"
-              className="focus-ring grid h-10 w-10 place-items-center rounded-lg border border-admin-line text-sm"
+              className="focus-ring grid h-10 w-10 place-items-center rounded-lg border border-admin-line"
             >
-              🏬
+              <Icon name="store" className="h-4 w-4" />
             </Link>
             {user ? (
               <button
                 type="button"
                 onClick={handleLogout}
                 aria-label="Cerrar sesión"
-                className="focus-ring grid h-10 w-10 place-items-center rounded-lg border border-admin-line text-sm text-accent-red"
+                className="focus-ring grid h-10 w-10 place-items-center rounded-lg border border-admin-line text-accent-red"
               >
-                ⎋
+                <Icon name="logout" className="h-4 w-4" />
               </button>
             ) : null}
           </div>
@@ -59,7 +61,7 @@ export function AdminMobileLayout() {
                 )
               }
             >
-              <span aria-hidden="true" className="mr-1">{item.icon}</span>
+              <Icon name={item.icon} className="mr-1 inline-block h-3.5 w-3.5 align-[-2px]" />
               {item.label}
             </NavLink>
           ))}

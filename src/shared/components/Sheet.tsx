@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { cn } from '../utils/cn'
+import { Icon } from './Icon'
 
 export type SheetSide = 'right' | 'bottom'
 
@@ -75,9 +76,9 @@ export function Sheet({
             type="button"
             onClick={onClose}
             aria-label="Cerrar"
-            className="focus-ring flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface-2 text-xl text-content-muted hover:text-content"
+            className="focus-ring flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface-2 text-content-muted hover:text-content"
           >
-            ✕
+            <Icon name="close" className="h-5 w-5" />
           </button>
         </div>
 

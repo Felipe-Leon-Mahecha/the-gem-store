@@ -4,6 +4,7 @@ import { useAuth } from '../features/auth/hooks/useAuth'
 import { useCart } from '../features/cart/hooks/useCart'
 import { CartDrawer } from '../features/cart/components/CartDrawer'
 import { CrystalsBalance } from '../features/auth/components/CrystalsBalance'
+import { Icon } from '../shared/components/Icon'
 import { cn } from '../shared/utils/cn'
 import { BrandLogo } from './BrandLogo'
 import { HeaderSearch } from './HeaderSearch'
@@ -85,7 +86,11 @@ export function CustomerDesktopLayout() {
             className="focus-ring flex min-h-11 items-center gap-2 rounded-pill border border-line bg-surface px-3 font-bold hover:border-accent-cyan"
           >
             <span className="grid h-7 w-7 place-items-center rounded-full bg-gradient-to-br from-accent-cyan to-accent-purple font-display text-xs font-extrabold text-[#061018]">
-              {user ? user.displayName.charAt(0).toUpperCase() : '👤'}
+              {user ? (
+                user.displayName.charAt(0).toUpperCase()
+              ) : (
+                <Icon name="user" className="h-4 w-4" />
+              )}
             </span>
             <span className="text-sm">{user ? user.displayName : 'Entrar'}</span>
           </Link>
@@ -94,9 +99,9 @@ export function CustomerDesktopLayout() {
             type="button"
             onClick={() => setCartOpen(true)}
             aria-label={`Abrir carrito (${itemCount} artículos)`}
-            className="focus-ring relative flex h-11 min-w-11 items-center justify-center rounded-full border border-line bg-surface px-3 text-lg hover:border-accent-cyan"
+            className="focus-ring relative flex h-11 min-w-11 items-center justify-center rounded-full border border-line bg-surface px-3 hover:border-accent-cyan"
           >
-            🛒
+            <Icon name="cart" className="h-5 w-5" />
             {itemCount > 0 ? (
               <span className="absolute -right-1.5 -top-1.5 grid h-5 min-w-5 place-items-center rounded-pill bg-accent-lime px-1 font-display text-[11px] font-extrabold text-[#0a1400]">
                 {itemCount}

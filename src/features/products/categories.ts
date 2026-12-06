@@ -1,11 +1,12 @@
 import type { ProductCategory } from '../../types/domain'
+import type { IconName } from '../../shared/components/Icon'
 
 export interface ProductCategoryMeta {
   id: ProductCategory
   label: string
   /** Nombre corto para formularios y filtros. */
   singular: string
-  icon: string
+  icon: IconName
   order: number
   /** Cómo debe encajar el arte dentro de la tarjeta. */
   imageFit: 'cover' | 'contain'
@@ -22,7 +23,7 @@ export const PRODUCT_CATEGORIES: ProductCategoryMeta[] = [
     id: 'banner',
     label: 'Banners',
     singular: 'Banner',
-    icon: '🚩',
+    icon: 'banner',
     order: 1,
     imageFit: 'cover',
     imageAspect: 'video',
@@ -31,7 +32,7 @@ export const PRODUCT_CATEGORIES: ProductCategoryMeta[] = [
     id: 'pass',
     label: 'Pases',
     singular: 'Pase',
-    icon: '🎟️',
+    icon: 'ticket',
     order: 2,
     imageFit: 'cover',
     imageAspect: 'video',
@@ -48,9 +49,9 @@ export const CATEGORY_SINGULAR: Record<ProductCategory, string> = {
   pass: 'Pase',
 }
 
-export const CATEGORY_EMOJI: Record<ProductCategory, string> = {
-  banner: '🚩',
-  pass: '🎟️',
+export const CATEGORY_ICON: Record<ProductCategory, IconName> = {
+  banner: 'banner',
+  pass: 'ticket',
 }
 
 export const CATEGORY_ORDER: ProductCategory[] = PRODUCT_CATEGORIES.map(

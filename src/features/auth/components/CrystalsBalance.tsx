@@ -1,3 +1,4 @@
+import { Icon } from '../../../shared/components/Icon'
 import { cn } from '../../../shared/utils/cn'
 
 export interface CrystalsBalanceProps {
@@ -15,9 +16,7 @@ export function CrystalsBalance({ value, className }: CrystalsBalanceProps) {
         className,
       )}
     >
-      <span aria-hidden="true" className="text-accent-gold">
-        ✦
-      </span>
+      <Icon name="gem" className="h-3.5 w-3.5 text-accent-gold" />
       {value.toLocaleString('es-CO')}
       <span className="sr-only">cristales</span>
     </span>

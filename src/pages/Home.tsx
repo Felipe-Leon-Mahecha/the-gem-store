@@ -17,6 +17,7 @@ import { useIsDesktop } from '../shared/hooks/useMediaQuery'
 import { Button } from '../shared/components/Button'
 import { EmptyState } from '../shared/components/EmptyState'
 import { ErrorMessage } from '../shared/components/ErrorMessage'
+import { Icon, type IconName } from '../shared/components/Icon'
 import { PriceTag } from '../shared/components/PriceTag'
 import { ProductCard } from '../shared/components/ProductCard'
 import { ProductImage } from '../shared/components/ProductImage'
@@ -33,10 +34,11 @@ type SortOption = ProductSort
 
 const PAGE_SIZE = 12
 
-const CATEGORY_FILTERS: Array<{ value: CategoryFilter; label: string; icon: string }> = [
-  { value: 'all', label: 'Todo', icon: '✦' },
-  ...CATEGORY_OPTIONS,
-]
+const CATEGORY_FILTERS: Array<{
+  value: CategoryFilter
+  label: string
+  icon: IconName
+}> = [{ value: 'all', label: 'Todo', icon: 'sparkle' }, ...CATEGORY_OPTIONS]
 
 const RARITY_CHIP: Record<Rarity, string> = {
   BASICO: 'border-rarity-basico/50 text-rarity-basico',
@@ -170,7 +172,7 @@ export default function Home() {
   if (!storefront) {
     return (
       <EmptyState
-        icon="🏬"
+        icon={<Icon name="store" className="h-10 w-10" />}
         title="La tienda no está disponible"
         description="No pudimos cargar la portada. Vuelve a intentarlo."
         action={
@@ -185,7 +187,7 @@ export default function Home() {
   if (!isFiltering && allProducts.length === 0) {
     return (
       <EmptyState
-        icon="🏬"
+        icon={<Icon name="store" className="h-10 w-10" />}
         title="La tienda está vacía"
         description="Todavía no hay productos visibles. Vuelve pronto."
       />
@@ -241,7 +243,7 @@ export default function Home() {
                     'bg-gradient-to-r from-accent-cyan/20 to-transparent text-content shadow-[inset_2px_0_0_#53E3ED]',
                 )}
               >
-                <span aria-hidden="true">{option.icon}</span>
+                <Icon name={option.icon} className="h-4 w-4" />
                 {option.label}
               </button>
             )
@@ -367,7 +369,7 @@ export default function Home() {
 
   const noResults = (
     <EmptyState
-      icon="🔍"
+      icon={<Icon name="search" className="h-10 w-10" />}
       title="No hay productos"
       description="Prueba otra palabra o quita los filtros."
       action={
@@ -400,7 +402,7 @@ export default function Home() {
                   category === option.value && 'border-accent-cyan shadow-glow-cyan',
                 )}
               >
-                {option.icon}
+                <Icon name={option.icon} className="h-6 w-6" />
               </span>
               {option.label}
             </button>

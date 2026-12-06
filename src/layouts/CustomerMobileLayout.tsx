@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet } from 'react-router-dom'
 import { useAuth } from '../features/auth/hooks/useAuth'
 import { useCart } from '../features/cart/hooks/useCart'
 import { CrystalsBalance } from '../features/auth/components/CrystalsBalance'
+import { Icon } from '../shared/components/Icon'
 import { cn } from '../shared/utils/cn'
 import { BrandLogo } from './BrandLogo'
 import { HeaderSearch } from './HeaderSearch'
@@ -27,16 +28,16 @@ export function CustomerMobileLayout() {
             onClick={() => setSearchOpen((open) => !open)}
             aria-label="Buscar"
             aria-expanded={searchOpen}
-            className="focus-ring flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-surface-2 text-lg"
+            className="focus-ring flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-surface-2"
           >
-            🔍
+            <Icon name="search" className="h-5 w-5" />
           </button>
           <Link
             to="/cart"
             aria-label={`Abrir carrito (${itemCount} artículos)`}
-            className="focus-ring relative flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-surface-2 text-lg"
+            className="focus-ring relative flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-surface-2"
           >
-            🛒
+            <Icon name="cart" className="h-5 w-5" />
             {itemCount > 0 ? (
               <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-pill bg-accent-lime px-1 font-display text-[11px] font-extrabold text-[#0a1400]">
                 {itemCount}
@@ -67,7 +68,7 @@ export function CustomerMobileLayout() {
             cn(TAB_CLASS, isActive && 'text-accent-cyan')
           }
         >
-          <span aria-hidden="true" className="text-xl">🏠</span>
+          <Icon name="home" className="h-5 w-5" />
           Tienda
         </NavLink>
         <NavLink
@@ -76,7 +77,7 @@ export function CustomerMobileLayout() {
             cn(TAB_CLASS, isActive && 'text-accent-pink')
           }
         >
-          <span aria-hidden="true" className="text-xl">💎</span>
+          <Icon name="gem" className="h-5 w-5" />
           Premium
         </NavLink>
         <NavLink
@@ -85,7 +86,7 @@ export function CustomerMobileLayout() {
             cn(TAB_CLASS, isActive && 'text-accent-cyan')
           }
         >
-          <span aria-hidden="true" className="text-xl">🛒</span>
+          <Icon name="cart" className="h-5 w-5" />
           Carrito
         </NavLink>
         <NavLink
@@ -94,7 +95,7 @@ export function CustomerMobileLayout() {
             cn(TAB_CLASS, isActive && 'text-accent-gold')
           }
         >
-          <span aria-hidden="true" className="text-xl">✦</span>
+          <Icon name="sparkle" className="h-5 w-5" />
           Elite
         </NavLink>
         <NavLink
@@ -103,7 +104,7 @@ export function CustomerMobileLayout() {
             cn(TAB_CLASS, isActive && 'text-accent-cyan')
           }
         >
-          <span aria-hidden="true" className="text-xl">🧾</span>
+          <Icon name="receipt" className="h-5 w-5" />
           Órdenes
         </NavLink>
         <NavLink
@@ -112,7 +113,7 @@ export function CustomerMobileLayout() {
             cn(TAB_CLASS, isActive && 'text-accent-cyan')
           }
         >
-          <span aria-hidden="true" className="text-xl">👤</span>
+          <Icon name="user" className="h-5 w-5" />
           Perfil
         </NavLink>
         {role === 'admin' ? (
@@ -122,7 +123,7 @@ export function CustomerMobileLayout() {
               cn(TAB_CLASS, isActive && 'text-accent-gold')
             }
           >
-            <span aria-hidden="true" className="text-xl">🛠</span>
+            <Icon name="wrench" className="h-5 w-5" />
             Admin
           </NavLink>
         ) : null}

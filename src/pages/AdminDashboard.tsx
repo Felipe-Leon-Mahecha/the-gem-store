@@ -132,28 +132,28 @@ export default function AdminDashboard() {
           label="Ventas totales"
           value={formatPrice(summary.totalSales)}
           hint="Órdenes no canceladas"
-          icon="💰"
+          icon="money"
           tone="lime"
         />
         <StatCard
           label="Órdenes"
           value={orders.length}
           hint={`${summary.byStatus.pending} pendientes`}
-          icon="🧾"
+          icon="receipt"
           tone="cyan"
         />
         <StatCard
           label="Pendientes"
           value={summary.byStatus.pending}
           hint="Requieren seguimiento"
-          icon="⏳"
+          icon="clock"
           tone="gold"
         />
         <StatCard
           label="Cristales otorgados"
           value={summary.crystals.toLocaleString('es-CO')}
           hint="Fidelidad de clientes"
-          icon="✦"
+          icon="sparkle"
           tone="purple"
         />
       </div>
@@ -175,7 +175,10 @@ export default function AdminDashboard() {
                 className="rounded-lg border border-admin-line bg-admin-bg px-3 py-2.5"
               >
                 <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-admin-text/60">
-                  <span aria-hidden="true" className={`text-base ${STATUS_TONE[status]}`}>●</span>
+                  <span
+                    aria-hidden="true"
+                    className={`h-1.5 w-1.5 shrink-0 rounded-full bg-current ${STATUS_TONE[status]}`}
+                  />
                   {ORDER_STATUS_LABELS[status]}
                 </span>
                 <p className={`mt-1 font-display text-2xl font-extrabold tabular-nums ${STATUS_TONE[status]}`}>

@@ -1,5 +1,6 @@
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { useAuth } from '../features/auth/hooks/useAuth'
+import { Icon } from '../shared/components/Icon'
 import { cn } from '../shared/utils/cn'
 import { ADMIN_NAV } from './adminNavigation'
 
@@ -18,9 +19,10 @@ export function AdminDesktopLayout() {
         <aside className="sticky top-0 flex h-screen flex-col gap-4 border-r border-admin-line bg-[#0e0713] px-4 py-5">
           <Link
             to="/admin"
-            className="focus-ring rounded-lg font-display text-xs font-extrabold uppercase tracking-[0.18em] text-admin-accent"
+            className="focus-ring flex items-center gap-2 rounded-lg font-display text-xs font-extrabold uppercase tracking-[0.18em] text-admin-accent"
           >
-            🛠 THE GEM · Admin
+            <Icon name="wrench" className="h-4 w-4" />
+            THE GEM · Admin
           </Link>
 
           <nav aria-label="Secciones de administración" className="flex flex-col gap-1">
@@ -37,7 +39,7 @@ export function AdminDesktopLayout() {
                   )
                 }
               >
-                <span aria-hidden="true">{item.icon}</span>
+                <Icon name={item.icon} className="h-4 w-4" />
                 {item.label}
               </NavLink>
             ))}

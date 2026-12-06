@@ -2,7 +2,8 @@ import { useState } from 'react'
 import type { ProductCategory, Rarity } from '../../types/domain'
 import { getCategoryMeta } from '../../features/products/categories'
 import { cn } from '../utils/cn'
-import { CATEGORY_EMOJI } from '../utils/product'
+import { CATEGORY_ICON } from '../utils/product'
+import { Icon } from './Icon'
 
 const FALLBACK_BG: Record<Rarity, string> = {
   BASICO: 'from-rarity-basico/25 via-surface-2 to-base',
@@ -104,12 +105,10 @@ export function ProductImage({
           />
         </>
       ) : (
-        <span
-          aria-hidden="true"
-          className="text-5xl drop-shadow-[0_0_12px_rgba(83,227,237,0.4)]"
-        >
-          {CATEGORY_EMOJI[category]}
-        </span>
+        <Icon
+          name={CATEGORY_ICON[category]}
+          className="text-5xl text-accent-cyan/80 drop-shadow-[0_0_12px_rgba(83,227,237,0.4)]"
+        />
       )}
     </div>
   )

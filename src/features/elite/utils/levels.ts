@@ -1,8 +1,10 @@
+import type { IconName } from '../../../shared/components/Icon'
+
 export interface EliteLevel {
   id: string
   name: string
   minCrystals: number
-  icon: string
+  icon: IconName
   /** Clases de color para tarjetas y textos. */
   textClass: string
   borderClass: string
@@ -19,7 +21,7 @@ export const ELITE_LEVELS: EliteLevel[] = [
     id: 'bronce',
     name: 'Bronce',
     minCrystals: 0,
-    icon: '🥉',
+    icon: 'medal',
     textClass: 'text-[#E0A46A]',
     borderClass: 'border-[#E0A46A]/40',
     gradientClass: 'from-[#3a2415] to-surface',
@@ -29,7 +31,7 @@ export const ELITE_LEVELS: EliteLevel[] = [
     id: 'plata',
     name: 'Plata',
     minCrystals: 150,
-    icon: '🥈',
+    icon: 'medal',
     textClass: 'text-[#C9D6E8]',
     borderClass: 'border-[#C9D6E8]/40',
     gradientClass: 'from-[#2a3344] to-surface',
@@ -39,7 +41,7 @@ export const ELITE_LEVELS: EliteLevel[] = [
     id: 'oro',
     name: 'Oro',
     minCrystals: 400,
-    icon: '🥇',
+    icon: 'medal',
     textClass: 'text-accent-gold',
     borderClass: 'border-accent-gold/50',
     gradientClass: 'from-[#2a2210] to-surface',
@@ -49,7 +51,7 @@ export const ELITE_LEVELS: EliteLevel[] = [
     id: 'diamante',
     name: 'Diamante',
     minCrystals: 900,
-    icon: '💎',
+    icon: 'gem',
     textClass: 'text-accent-cyan',
     borderClass: 'border-accent-cyan/50',
     gradientClass: 'from-[#0d2a33] to-surface',
@@ -59,7 +61,7 @@ export const ELITE_LEVELS: EliteLevel[] = [
     id: 'leyenda',
     name: 'Leyenda',
     minCrystals: 1800,
-    icon: '👑',
+    icon: 'crown',
     textClass: 'text-accent-purple',
     borderClass: 'border-accent-purple/50',
     gradientClass: 'from-[#251238] to-surface',

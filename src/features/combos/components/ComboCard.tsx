@@ -2,6 +2,7 @@ import type { Combo, Product } from '../../../types/domain'
 import { Button } from '../../../shared/components/Button'
 import { PriceTag } from '../../../shared/components/PriceTag'
 import { ProductImage } from '../../../shared/components/ProductImage'
+import { Icon } from '../../../shared/components/Icon'
 import { formatPrice } from '../../../shared/utils/currency'
 import {
   comboDiscountPercent,
@@ -57,8 +58,9 @@ export function ComboCard({ combo, products, onAdd, className }: ComboCardProps)
       </p>
       <ul className="mt-0.5 space-y-0.5 text-xs text-content">
         {included.slice(0, 3).map((product) => (
-          <li key={product.id} className="truncate">
-            ✦ {product.name}
+          <li key={product.id} className="flex items-center gap-1.5">
+            <Icon name="sparkle" className="h-3 w-3 text-accent-purple" />
+            <span className="truncate">{product.name}</span>
           </li>
         ))}
       </ul>
